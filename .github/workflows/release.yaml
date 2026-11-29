@@ -16,7 +16,7 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
     - name: Clone the repository
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
     - name: Ensure SHA pinned actions
       uses: zgosalvez/github-actions-ensure-sha-pinned-actions@ca46236c6ce584ae24bc6283ba8dcf4b3ec8a066
 
@@ -41,7 +41,7 @@ jobs:
   #     fail-fast: false
   #   steps:
   #   - name: Clone the repository
-  #     uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  #     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
   #     with:
   #       path: code
   #   - name: Get Flutter version
@@ -63,7 +63,7 @@ jobs:
   #       cache-name: flutter-cache
   #   - name: Clone the Flutter repository
   #     if: steps.flutter-cache.outputs.cache-hit != 'true'
-  #     uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+  #     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
   #     with:
   #       repository: flutter/flutter
   #       ref: ${{ steps.get-flutter-version.outputs.version }}
@@ -121,7 +121,7 @@ jobs:
       if: ${{ !(matrix.file == 'apk' && github.event.release.prerelease) || ((matrix.file == 'aab' || matrix.file == 'ipa') && !github.event.release.prerelease) }}
       run: exit
     - name: Clone the repository
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         path: code
     - name: Remove unrelated folders
@@ -140,7 +140,7 @@ jobs:
           flutter-cache-
     - name: Clone the Flutter repository
       if: steps.flutter-cache.outputs.cache-hit != 'true'
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         repository: flutter/flutter
         ref: ${{ env.FLUTTER_VERSION }}
@@ -334,7 +334,7 @@ jobs:
       contents: read
     steps:
     - name: Clone the repository
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       with:
         fetch-depth: 0
 
