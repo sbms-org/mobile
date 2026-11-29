@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "927960675698",
+    "project_id": "pharmanet-5c66e",
+    "storage_bucket": "pharmanet-5c66e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:927960675698:android:efda7c0fac5f83a3aa59eb",
+        "android_client_info": {
+          "package_name": "com.alyahsoftware.pharmanet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhWkEuJ-e9W76mhtaOku5n1Dn274O8ZEs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,1 @@
+enum UserRole { public, seller }
