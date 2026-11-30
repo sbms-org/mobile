@@ -20,7 +20,7 @@ version: 2.0.3+36
 
 environment:
   sdk: ^3.9.2
-  flutter: ">=3.41.0"
+  flutter: "3.41.0"
 
 # Dependencies specify other packages that your package needs in booking to work.
 # To automatically upgrade your package dependencies to the latest versions
