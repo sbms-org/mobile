@@ -103,7 +103,7 @@ class _AllFeaturedProductsPageState extends ConsumerState<AllFeaturedProductsPag
       flexibleSpace: FlexibleSpaceBar(
         titlePadding: const EdgeInsets.only(left: 24, bottom: 16),
         title: Text(
-          l10n.featuredProducts,
+          l10n.featuredServices,
           style: GoogleFonts.poppins(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -152,7 +152,7 @@ class _AllFeaturedProductsPageState extends ConsumerState<AllFeaturedProductsPag
                 controller: _searchController,
                 onChanged: (val) => setState(() => _searchQuery = val),
                 decoration: InputDecoration(
-                  hintText: l10n.searchFeaturedProducts,
+                  hintText: l10n.searchFeaturedServices,
                   hintStyle: GoogleFonts.poppins(color: Colors.grey, fontSize: 14),
                   prefixIcon: const Icon(Iconsax.search_normal, color: AppColors.primary, size: 20),
                   border: InputBorder.none,

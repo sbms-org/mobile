@@ -49,7 +49,7 @@ class _CustomerOrderListPageState extends ConsumerState<CustomerOrderListPage> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          l10n.myOrders,
+          l10n.myBookings,
           style: GoogleFonts.poppins(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: AppColors.primary,
@@ -187,7 +187,7 @@ class _CustomerOrderListPageState extends ConsumerState<CustomerOrderListPage> {
                     ),
                   );
                 },
-                child: Text(l10n.viewOrderDetails),
+                child: Text(l10n.viewBookingDetails),
               ),
             ],
           ),
@@ -233,17 +233,17 @@ class _CustomerOrderListPageState extends ConsumerState<CustomerOrderListPage> {
     switch (status.toLowerCase()) {
       case 'pending':
         color = Colors.orange;
-        label = l10n.prescriptionPending;
+        label = l10n.bookingRequestPending;
         icon = Iconsax.clock;
         break;
       case 'approved':
         color = Colors.green;
-        label = l10n.prescriptionApproved;
+        label = l10n.bookingRequestApproved;
         icon = Iconsax.tick_circle;
         break;
       case 'rejected':
         color = Colors.red;
-        label = l10n.prescriptionRejected;
+        label = l10n.bookingRequestRejected;
         icon = Iconsax.close_circle;
         break;
       default:
@@ -282,7 +282,7 @@ class _CustomerOrderListPageState extends ConsumerState<CustomerOrderListPage> {
           Icon(Iconsax.receipt_search, size: 64, color: Colors.grey[300]),
           const SizedBox(height: 16),
           Text(
-            l10n.noOrdersFound,
+            l10n.noBookingsFound,
             style: GoogleFonts.poppins(color: Colors.grey[500]),
           ),
         ],

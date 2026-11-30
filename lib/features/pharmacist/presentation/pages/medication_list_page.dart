@@ -458,7 +458,7 @@ class _PharmacistMedicationListPageState extends ConsumerState<PharmacistMedicat
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                child: Text(l10n.addMedicine),
+                child: Text(l10n.addService),
               ),
             ),
         ],
@@ -484,8 +484,8 @@ class _PharmacistMedicationListPageState extends ConsumerState<PharmacistMedicat
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.deleteMedication),
-        content: Text(l10n.deleteMedicationConfirmation),
+        title: Text(l10n.deleteService),
+        content: Text(l10n.deleteServiceConfirmation),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -496,7 +496,7 @@ class _PharmacistMedicationListPageState extends ConsumerState<PharmacistMedicat
               Navigator.pop(context);
               await ref.read(pharmacistProvider.notifier).deleteMedication(medication.id);
               if (mounted && ref.read(pharmacistProvider).error == null) {
-                AppToast.success(context, l10n.medicationDeleted);
+                AppToast.success(context, l10n.serviceDeleted);
                 _loadFeaturedIds();
               }
             },

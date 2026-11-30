@@ -81,7 +81,7 @@ class ProductDetailsPage extends ConsumerWidget {
             children: [
               const Icon(Iconsax.danger, size: 64, color: AppColors.error),
               const SizedBox(height: 16),
-              Text(l10n.errorLoadingProduct(err.toString())),
+              Text(l10n.errorLoadingService(err.toString())),
               TextButton(
                 onPressed: () => ref.refresh(productDetailsProvider(productId)),
                 child: Text(l10n.retry),
@@ -207,7 +207,7 @@ class ProductDetailsPage extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.aboutMedicine,
+          l10n.aboutService,
           style: GoogleFonts.poppins(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -216,7 +216,7 @@ class ProductDetailsPage extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          product.description ?? l10n.defaultMedicineDescription,
+          product.description ?? l10n.defaultServiceDescription,
           style: GoogleFonts.poppins(
             fontSize: 15,
             color: AppColors.textSecondary,

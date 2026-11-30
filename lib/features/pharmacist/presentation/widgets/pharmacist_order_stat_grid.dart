@@ -44,7 +44,7 @@ class PharmacistOrderStatGrid extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  l10n.orderManagement,
+                  l10n.bookingManagement,
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,

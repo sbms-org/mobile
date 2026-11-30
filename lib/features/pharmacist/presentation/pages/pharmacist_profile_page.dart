@@ -84,7 +84,7 @@ class PharmacistProfilePage extends ConsumerWidget {
             },
             {
               'icon': Iconsax.hospital,
-              'title': l10n.pharmacyProfile,
+              'title': l10n.serviceProviderProfile,
               'onTap': isAuthenticated
                   ? () => Navigator.push(
                         context,

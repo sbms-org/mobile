@@ -29,7 +29,7 @@ class NearbyPharmaciesSection extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.nearbyPharmacies,
+                l10n.nearbyServiceProviders,
                 style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -64,7 +64,7 @@ class NearbyPharmaciesSection extends ConsumerWidget {
                   data: (pharmacies) {
                     if (pharmacies.isEmpty) {
                       return Center(
-                        child: Text(l10n.noPharmaciesFoundNearby),
+                        child: Text(l10n.noServiceProvidersFoundNearby),
                       );
                     }
                     return ListView.builder(

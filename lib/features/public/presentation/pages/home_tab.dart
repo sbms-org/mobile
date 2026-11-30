@@ -199,7 +199,7 @@ class HomeTab extends ConsumerWidget {
             _buildSmallAction(
               context,
               Iconsax.receipt_2,
-              l10n.orders,
+              l10n.bookings,
               '2',
               () => Navigator.push(
                 context,
@@ -783,7 +783,7 @@ class HomeTab extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.featuredProducts,
+                l10n.featuredServices,
                 style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

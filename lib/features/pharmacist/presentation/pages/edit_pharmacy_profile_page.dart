@@ -176,7 +176,7 @@ class _EditPharmacyProfilePageState extends ConsumerState<EditPharmacyProfilePag
       body: Column(
         children: [
           PharmacistPageHeader(
-            title: l10n.pharmacyProfile,
+            title: l10n.serviceProviderProfile,
             showBackButton: true,
           ),
           Expanded(
@@ -191,11 +191,11 @@ class _EditPharmacyProfilePageState extends ConsumerState<EditPharmacyProfilePag
                         children: [
                           _buildHeader(l10n),
                           const SizedBox(height: 32),
-                          _buildSectionTitle(l10n.pharmacyProfile),
+                          _buildSectionTitle(l10n.serviceProviderProfile),
                           const SizedBox(height: 16),
                           _buildTextField(
                             controller: _storeNameController,
-                            label: l10n.pharmacyName,
+                            label: l10n.serviceProviderName,
                             icon: Iconsax.shop,
                             validator: (v) => v!.isEmpty ? 'Enter name' : null,
                           ),
@@ -334,7 +334,7 @@ class _EditPharmacyProfilePageState extends ConsumerState<EditPharmacyProfilePag
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                profile?.storeName ?? l10n.pharmacyProfile,
+                profile?.storeName ?? l10n.serviceProviderProfile,
                 style: GoogleFonts.poppins(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,

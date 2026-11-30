@@ -79,7 +79,7 @@ class PharmacyCatalogPage extends ConsumerWidget {
                   child: _buildEmptyState(
                     searchQuery.isNotEmpty
                         ? l10n.noMatchesFound
-                        : l10n.noPharmaciesAvailable,
+                        : l10n.noServiceProvidersAvailable,
                   ),
                 );
               }
@@ -142,7 +142,7 @@ class PharmacyCatalogPage extends ConsumerWidget {
       backgroundColor: AppColors.primary,
       iconTheme: const IconThemeData(color: Colors.white),
       title: Text(
-        l10n.nearbyPharmacies,
+        l10n.nearbyServiceProviders,
         style: GoogleFonts.poppins(
           color: Colors.white,
           fontWeight: FontWeight.bold,
@@ -211,7 +211,7 @@ class PharmacyCatalogPage extends ConsumerWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                l10n.showingPharmaciesNearYou,
+                l10n.showingServiceProvidersNearYou,
                 style: GoogleFonts.poppins(
                   fontSize: 13,
                   color: AppColors.primary,

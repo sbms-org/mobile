@@ -82,10 +82,10 @@ class _PharmacistOrderDetailPageState
       await ref
           .read(pharmacistProvider.notifier)
           .updateOrder(_order!.id, updates);
-      AppToast.success(context, l10n.orderUpdatedSuccessfully);
+      AppToast.success(context, l10n.bookingUpdatedSuccessfully);
       _loadOrder(); // Reload to get fresh data
     } catch (e) {
-      AppToast.error(context, '${l10n.failedToUpdateOrder}: $e');
+      AppToast.error(context, '${l10n.failedToUpdateBooking}: $e');
     }
   }
 
@@ -99,7 +99,7 @@ class _PharmacistOrderDetailPageState
         children: [
           // order details
           PharmacistPageHeader(
-            title: l10n.orderManagement,
+            title: l10n.bookingManagement,
             showBackButton: true,
           ),
           Expanded(
@@ -162,7 +162,7 @@ class _PharmacistOrderDetailPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${l10n.orderNumber}: ${_order!.orderNumber}',
+                      '${l10n.bookingNumber}: ${_order!.orderNumber}',
                       style: GoogleFonts.poppins(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -531,7 +531,7 @@ class _PharmacistOrderDetailPageState
     if (_order!.prescriptionUrl == null) return const SizedBox.shrink();
 
     return _buildSection(
-      l10n.prescription,
+      l10n.bookingRequest,
       Iconsax.document_text,
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -540,7 +540,7 @@ class _PharmacistOrderDetailPageState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.prescriptionStatus,
+                l10n.bookingRequestStatus,
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
               _buildStatusBadge(_order!.prescriptionStatus, l10n),
@@ -566,7 +566,7 @@ class _PharmacistOrderDetailPageState
           TextButton.icon(
             onPressed: () {}, // Add full screen view
             icon: const Icon(Iconsax.maximize, size: 16),
-            label: Text(l10n.viewFullPrescription),
+            label: Text(l10n.viewFullBookingRequest),
           ),
         ],
       ),
@@ -576,7 +576,7 @@ class _PharmacistOrderDetailPageState
   Widget _buildItemsSection(L10n l10n) {
     final items = _order!.items ?? [];
     return _buildSection(
-      l10n.orderItems,
+      l10n.bookingItems,
       Iconsax.box,
       ListView.separated(
         shrinkWrap: true,
@@ -610,7 +610,7 @@ class _PharmacistOrderDetailPageState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product?.name ?? l10n.unknownProduct,
+                      product?.name ?? l10n.unknownService,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     Text(
@@ -636,13 +636,13 @@ class _PharmacistOrderDetailPageState
 
   Widget _buildManagementSection(L10n l10n) {
     return _buildSection(
-      l10n.orderManagement,
+      l10n.bookingManagement,
       Iconsax.setting_2,
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildDropdownField(
-            l10n.orderStatus,
+            l10n.bookingStatus,
             _selectedStatus,
             ['pending', 'processing', 'dispensed', 'shipped', 'delivered', 'cancelled'],
             (val) => setState(() => _selectedStatus = val),
@@ -650,7 +650,7 @@ class _PharmacistOrderDetailPageState
           const SizedBox(height: 16),
           if (_order!.prescriptionUrl != null) ...[
             _buildDropdownField(
-              l10n.prescriptionStatus,
+              l10n.bookingRequestStatus,
               _selectedPrescriptionStatus,
               ['pending', 'approved', 'rejected'],
               (val) => setState(() => _selectedPrescriptionStatus = val),
@@ -846,7 +846,7 @@ class _PharmacistOrderDetailPageState
           ),
         ),
         child: Text(
-          l10n.updateOrder,
+          l10n.updateBooking,
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -863,7 +863,7 @@ class _PharmacistOrderDetailPageState
         children: [
           const Icon(Iconsax.danger, size: 64, color: Colors.red),
           const SizedBox(height: 16),
-          Text(l10n.orderNotFound),
+          Text(l10n.bookingNotFound),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(l10n.goBack),

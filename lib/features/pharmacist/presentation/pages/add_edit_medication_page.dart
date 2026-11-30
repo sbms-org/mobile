@@ -148,8 +148,8 @@ class _AddEditMedicationPageState extends ConsumerState<AddEditMedicationPage> {
       AppToast.success(
         context,
         widget.medication == null
-            ? l10n.medicationAdded
-            : l10n.medicationUpdated,
+            ? l10n.serviceAdded
+            : l10n.serviceUpdated,
       );
     }
   }
@@ -164,7 +164,7 @@ class _AddEditMedicationPageState extends ConsumerState<AddEditMedicationPage> {
       body: Column(
         children: [
           PharmacistPageHeader(
-            title: widget.medication == null ? l10n.addMedication : l10n.editMedication,
+            title: widget.medication == null ? l10n.addService : l10n.editService,
             showBackButton: true,
           ),
           Expanded(
@@ -244,14 +244,14 @@ class _AddEditMedicationPageState extends ConsumerState<AddEditMedicationPage> {
                           const SizedBox(height: 16),
                           SwitchListTile(
                             title: Text(
-                              l10n.prescriptionRequired,
+                              l10n.bookingRequestRequired,
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                             subtitle: Text(
-                              l10n.prescriptionRequiredDesc,
+                              l10n.bookingRequestRequiredDesc,
                             ),
                             value: _prescriptionRequired,
                             onChanged: (v) =>
@@ -261,7 +261,7 @@ class _AddEditMedicationPageState extends ConsumerState<AddEditMedicationPage> {
                           ),
 
                           const SizedBox(height: 32),
-                          _buildSectionTitle(l10n.medicationImages),
+                          _buildSectionTitle(l10n.serviceImages),
                           const SizedBox(height: 16),
                           _buildImagePicker(),
 
@@ -278,7 +278,7 @@ class _AddEditMedicationPageState extends ConsumerState<AddEditMedicationPage> {
                             ),
                             child: Text(
                               widget.medication == null
-                                  ? l10n.addMedication
+                                  ? l10n.addService
                                   : l10n.saveChanges,
                               style: const TextStyle(fontWeight: FontWeight.bold),
                             ),

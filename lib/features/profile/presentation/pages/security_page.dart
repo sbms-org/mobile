@@ -145,8 +145,8 @@ class _SecurityPageState extends ConsumerState<SecurityPage> {
                         _buildSecurityOption(
                           context,
                           Iconsax.eye_slash,
-                          l10n.hideOrderHistory,
-                          l10n.hideOrderHistoryDesc,
+                          l10n.hideBookingHistory,
+                          l10n.hideBookingHistoryDesc,
                           trailing: Switch(
                             value: settings?.hideOrderHistory ?? false,
                             onChanged: (v) {

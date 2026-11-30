@@ -169,7 +169,7 @@ class PaymentMethodCard extends StatelessWidget {
               if (onDelete != null)
                 _buildActionButton(
                   icon: Icons.delete_outline,
-                  label: l10n.deleteMedication,
+                  label: l10n.remove,
                   color: AppColors.error,
                   onTap: onDelete!,
                 ),

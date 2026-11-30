@@ -130,7 +130,7 @@ class _AdvancedSearchSheetState extends State<AdvancedSearchSheet> {
                         child: TextField(
                           controller: _searchController,
                           decoration: InputDecoration(
-                            hintText: l10n.searchMedicationsConditions,
+                            hintText: l10n.searchServicesConditions,
                             hintStyle: GoogleFonts.poppins(
                               color: Colors.grey,
                               fontSize: 14,
@@ -256,7 +256,7 @@ class _AdvancedSearchSheetState extends State<AdvancedSearchSheet> {
                               (v) => setState(() => _inStockOnly = v!),
                             ),
                             _buildCheckboxFilter(
-                              l10n.requiresPrescription,
+                              l10n.requiresBookingRequest,
                               _prescriptionNeeded,
                               (v) => setState(() => _prescriptionNeeded = v!),
                             ),
