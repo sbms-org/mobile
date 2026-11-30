@@ -128,6 +128,13 @@ jobs:
       run: |
         rm -rf code/screens code/.github
         # Add other unrelated folders here if needed, e.g., rm -rf code/other_folder
+    
+    - name: Set up Java
+      uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00  # v4.7.1
+      with:
+        distribution: 'temurin'
+        java-version: '21'
+    
     - name: Cache Flutter
       id: flutter-cache
       uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
@@ -202,9 +209,9 @@ jobs:
       if: matrix.file == 'apk'
       run: |
         flutter build apk --obfuscate --split-debug-info=$FLUTTER_DEBUG_INFO_PATH --split-per-abi --build-name=${{ steps.parse-pubspec-version.outputs.app_version }} --build-number=${{ steps.parse-pubspec-version.outputs.build_number }}
-        mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../PharmaNet-armeabi-v7a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
-        mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../PharmaNet-arm64-v8a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
-        mv build/app/outputs/flutter-apk/app-x86_64-release.apk ../PharmaNet-x86_64-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
+        mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../ServiceBook-armeabi-v7a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
+        mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../ServiceBook-arm64-v8a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
+        mv build/app/outputs/flutter-apk/app-x86_64-release.apk ../ServiceBook-x86_64-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
         mv build/app/outputs/mapping/release/mapping.txt ../apk-mapping.txt
       working-directory: code
     
@@ -265,15 +272,15 @@ jobs:
     # - name: Upload the artifacts — ${{ matrix.file }} file
     #   uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
     #   with:
-    #     name: PharmaNet-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
-    #     path: PharmaNet-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
+    #     name: ServiceBook-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
+    #     path: ServiceBook-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
     #     if-no-files-found: error
     # - name: Upload the release assets — ${{ matrix.file }} file
     #   uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5
     #   with:
     #     upload_url: ${{ github.event.release.upload_url }}
-    #     asset_path: PharmaNet-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
-    #     asset_name: PharmaNet-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
+    #     asset_path: ServiceBook-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
+    #     asset_name: ServiceBook-${{steps.parse-release-tag.outputs.version}}.${{ matrix.file }}
     #     asset_content_type: ${{ matrix.asset-content-type }}
     #   env:
     #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -281,15 +288,15 @@ jobs:
     - name: Upload the artifacts — armeabi-v7a Apk file
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
-        name: PharmaNet-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        path: PharmaNet-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        name: ServiceBook-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        path: ServiceBook-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         if-no-files-found: error
     - name: Upload the release asset — armeabi-v7a Apk file
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5
       with:
         upload_url: ${{ github.event.release.upload_url }}
-        asset_path: PharmaNet-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        asset_name: PharmaNet-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_path: ServiceBook-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_name: ServiceBook-armeabi-v7a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         asset_content_type: application/java-archive
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -297,15 +304,15 @@ jobs:
     - name: Upload the artifacts — arm64-v8a Apk file
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
-        name: PharmaNet-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        path: PharmaNet-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        name: ServiceBook-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        path: ServiceBook-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         if-no-files-found: error
     - name: Upload the release asset — arm64-v8a Apk file
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5
       with:
         upload_url: ${{ github.event.release.upload_url }}
-        asset_path: PharmaNet-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        asset_name: PharmaNet-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_path: ServiceBook-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_name: ServiceBook-arm64-v8a-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         asset_content_type: application/java-archive
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -313,15 +320,15 @@ jobs:
     - name: Upload the artifacts — x86_64 Apk file
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
-        name: PharmaNet-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        path: PharmaNet-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        name: ServiceBook-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        path: ServiceBook-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         if-no-files-found: error
     - name: Upload the release asset — x86_64 Apk file
       uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5
       with:
         upload_url: ${{ github.event.release.upload_url }}
-        asset_path: PharmaNet-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
-        asset_name: PharmaNet-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_path: ServiceBook-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
+        asset_name: ServiceBook-x86_64-v${{steps.parse-pubspec-version.outputs.full_version}}.apk
         asset_content_type: application/java-archive
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -370,7 +377,7 @@ jobs:
         VERSION=$(echo '${{ github.event.release.tag_name }}' | sed 's/^v//' | sed 's/+.*//')
         gh api \
           --method POST \
-          /repos/pharmanet-org/mobile-releases/dispatches \
+          /repos/sbms-org/mobile-releases/dispatches \
           --field event_type="build-release" \
           --field "client_payload[tag_name]=${{ github.event.release.tag_name }}" \
           --field "client_payload[version]=$VERSION" \
