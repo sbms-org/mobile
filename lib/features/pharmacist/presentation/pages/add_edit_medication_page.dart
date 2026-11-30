@@ -11,9 +11,9 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/providers/pharmacist_provider.dart';
 import '../../../../core/providers/product_provider.dart';
 import '../../../../core/models/product_model.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 
 class AddEditMedicationPage extends ConsumerStatefulWidget {
   final Product? medication;

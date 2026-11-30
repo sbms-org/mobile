@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../api/pharmacy_api.dart';
-import 'package:pharmanet/core/providers/location_provider.dart';
+import 'package:servicebook/core/providers/location_provider.dart';
 
 final pharmaciesProvider = FutureProvider<List<Map<String, dynamic>>>((
   ref,

@@ -3,8 +3,8 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_loading_screen.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_loading_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/theme/app_theme.dart';
 import 'core/services/firebase_notification_service.dart';
@@ -13,12 +13,12 @@ import 'core/services/onboarding_service.dart';
 import 'features/onboarding/presentation/pages/onboarding_page.dart';
 import 'features/auth/presentation/pages/root_page.dart';
 import 'features/auth/presentation/pages/auth_page.dart';
-import 'package:pharmanet/features/orders/presentation/pages/payment_success_page.dart';
-import 'package:pharmanet/widgets/shared/force_update_page.dart';
-import 'package:pharmanet/widgets/shared/whats_new_dialog.dart';
+import 'package:servicebook/features/orders/presentation/pages/payment_success_page.dart';
+import 'package:servicebook/widgets/shared/force_update_page.dart';
+import 'package:servicebook/widgets/shared/whats_new_dialog.dart';
 import 'core/services/update_service.dart';
 
-import 'package:pharmanet/firebase_options.dart';
+import 'package:servicebook/firebase_options.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -59,7 +59,7 @@ class MyApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
 
     return MaterialApp(
-      title: 'PharmaNet',
+      title: 'ServiceBook',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       locale: locale,

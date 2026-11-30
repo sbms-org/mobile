@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 
 enum ToastType { success, error, info, warning }
 

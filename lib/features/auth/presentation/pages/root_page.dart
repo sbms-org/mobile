@@ -1,15 +1,15 @@
-import 'package:pharmanet/core/providers/auth_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/core/providers/app_lock_provider.dart';
-import 'package:pharmanet/features/public/presentation/pages/public_home_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/dashboard_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/pending_page.dart';
-import 'package:pharmanet/core/providers/ui_provider.dart';
-import 'package:pharmanet/features/profile/presentation/widgets/app_lock_screen.dart';
+import 'package:servicebook/core/providers/auth_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/core/providers/app_lock_provider.dart';
+import 'package:servicebook/features/public/presentation/pages/public_home_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/dashboard_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/pending_page.dart';
+import 'package:servicebook/core/providers/ui_provider.dart';
+import 'package:servicebook/features/profile/presentation/widgets/app_lock_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pharmanet/core/utils/logger.dart';
-import 'package:pharmanet/widgets/shared/app_loading_screen.dart';
+import 'package:servicebook/core/utils/logger.dart';
+import 'package:servicebook/widgets/shared/app_loading_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class RootPage extends ConsumerStatefulWidget {

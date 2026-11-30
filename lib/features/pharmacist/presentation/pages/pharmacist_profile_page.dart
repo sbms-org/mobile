@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/api/auth_api.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/core/providers/featured_product_provider.dart';
-import 'package:pharmanet/features/auth/presentation/pages/auth_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/edit_profile_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/security_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/help_center_page.dart';
-import 'package:pharmanet/features/public/presentation/pages/notifications_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/about_us_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/privacy_policy_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_profile_header.dart';
-import 'package:pharmanet/core/providers/ui_provider.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_order_stat_grid.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_action_grid.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/profile_model.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/api/auth_api.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/core/providers/featured_product_provider.dart';
+import 'package:servicebook/features/auth/presentation/pages/auth_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/security_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/help_center_page.dart';
+import 'package:servicebook/features/public/presentation/pages/notifications_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/about_us_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/privacy_policy_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_profile_header.dart';
+import 'package:servicebook/core/providers/ui_provider.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_order_stat_grid.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_action_grid.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/profile_model.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 import 'edit_pharmacy_profile_page.dart';
 import 'boost_product_page.dart';
 
@@ -142,7 +142,7 @@ class PharmacistProfilePage extends ConsumerWidget {
           _buildMenuSection(context, [
             {
               'icon': Iconsax.info_circle,
-              'title': l10n.aboutPharmanet,
+              'title': l10n.aboutServiceBook,
               'onTap': () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const AboutUsPage()),
@@ -401,8 +401,8 @@ class PharmacistProfilePage extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       isSubscription
-                          ? 'Manage your full subscription on the PharmaNet Seller Web Platform.'
-                          : 'Boost and feature your products on the PharmaNet Seller Web Platform.',
+                          ? 'Manage your full subscription on the ServiceBook Seller Web Platform.'
+                          : 'Boost and feature your products on the ServiceBook Seller Web Platform.',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: AppColors.primary,

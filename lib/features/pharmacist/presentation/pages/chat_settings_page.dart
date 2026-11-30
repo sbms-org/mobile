@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class ChatSettingsPage extends ConsumerWidget {
   const ChatSettingsPage({super.key});
@@ -73,7 +73,7 @@ class ChatSettingsPage extends ConsumerWidget {
           const SizedBox(height: 40),
           Center(
             child: Text(
-              'PharmaNet Chat v1.0.0',
+              'ServiceBook Chat v1.0.0',
               style: GoogleFonts.poppins(
                 fontSize: 12,
                 color: Colors.grey,

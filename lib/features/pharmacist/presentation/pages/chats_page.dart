@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/chat_model.dart';
-import 'package:pharmanet/core/providers/chat_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/core/utils/logger.dart';
-import 'package:pharmanet/core/api/chat_api.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/chat_model.dart';
+import 'package:servicebook/core/providers/chat_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/core/utils/logger.dart';
+import 'package:servicebook/core/api/chat_api.dart';
 import 'chat_detail_page.dart';
 import 'chat_settings_page.dart';
 import 'chatbot_page.dart';
@@ -361,7 +361,7 @@ class _ChatsPageState extends ConsumerState<ChatsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'PharmaNet Support',
+                        'ServiceBook Support',
                         style: GoogleFonts.poppins(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/api/chatbot_api.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/api/chatbot_api.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 
 class ChatbotPage extends ConsumerStatefulWidget {
   const ChatbotPage({super.key});
@@ -22,7 +22,7 @@ class _ChatbotPageState extends ConsumerState<ChatbotPage> {
   void initState() {
     super.initState();
     _addBotMessage(
-      'Hello! I\'m the PharmaNet support assistant. '
+      'Hello! I\'m the ServiceBook support assistant. '
       'Ask me anything about our platform, medications, orders, or how to use the app.',
     );
   }
@@ -98,7 +98,7 @@ class _ChatbotPageState extends ConsumerState<ChatbotPage> {
             ),
             const SizedBox(width: 12),
             Text(
-              'PharmaNet Support',
+              'ServiceBook Support',
               style: GoogleFonts.poppins(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -114,7 +114,7 @@ class _ChatbotPageState extends ConsumerState<ChatbotPage> {
               ref.read(chatbotApiProvider).reset();
               setState(() => _messages.clear());
               _addBotMessage(
-                'Hello! I\'m the PharmaNet support assistant. '
+                'Hello! I\'m the ServiceBook support assistant. '
                 'Ask me anything about our platform, medications, orders, or how to use the app.',
               );
             },

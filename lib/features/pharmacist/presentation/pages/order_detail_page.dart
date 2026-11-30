@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/order_model.dart';
-import 'package:pharmanet/core/providers/pharmacist_provider.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/order_model.dart';
+import 'package:servicebook/core/providers/pharmacist_provider.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PharmacistOrderDetailPage extends ConsumerStatefulWidget {

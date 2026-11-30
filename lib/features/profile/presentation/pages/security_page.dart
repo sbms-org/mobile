@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/providers/security_settings_provider.dart';
-import 'package:pharmanet/core/api/auth_api.dart';
-import 'package:pharmanet/core/services/device_service.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/features/profile/presentation/widgets/app_lock_sheet.dart';
-import 'package:pharmanet/features/profile/presentation/pages/change_password_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/login_activity_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/device_info_page.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/security_settings_provider.dart';
+import 'package:servicebook/core/api/auth_api.dart';
+import 'package:servicebook/core/services/device_service.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/features/profile/presentation/widgets/app_lock_sheet.dart';
+import 'package:servicebook/features/profile/presentation/pages/change_password_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/login_activity_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/device_info_page.dart';
 
 class SecurityPage extends ConsumerStatefulWidget {
   const SecurityPage({super.key});

@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/providers/pharmacist_provider.dart';
-import 'package:pharmanet/core/providers/pharmacy_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/core/utils/logger.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/services/location_service.dart';
+import 'package:servicebook/core/providers/pharmacist_provider.dart';
+import 'package:servicebook/core/providers/pharmacy_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/core/utils/logger.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/services/location_service.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class EditPharmacyProfilePage extends ConsumerStatefulWidget {
   const EditPharmacyProfilePage({super.key});
@@ -509,7 +509,7 @@ class _LocationPickerPageState extends ConsumerState<LocationPickerPage> {
                     TileLayer(
                       urlTemplate:
                           "https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=OXGDnCyEJ8tiuGk90AKp",
-                      userAgentPackageName: 'com.blackginger.pharmanet',
+                      userAgentPackageName: 'com.blackginger.servicebook',
                     ),
                     pharmaciesAsync.when(
                       data: (pharmacies) => MarkerLayer(

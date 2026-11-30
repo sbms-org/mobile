@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pharmanet/core/utils/logger.dart';
+import 'package:servicebook/core/utils/logger.dart';
 
 class SubscriptionService {
   final SupabaseClient _supabase = Supabase.instance.client;

@@ -6,13 +6,13 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:pharmanet/core/api/chat_api.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/chat_model.dart';
-import 'package:pharmanet/core/providers/chat_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/core/utils/logger.dart';
+import 'package:servicebook/core/api/chat_api.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/chat_model.dart';
+import 'package:servicebook/core/providers/chat_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/core/utils/logger.dart';
 
 class ChatDetailPage extends ConsumerStatefulWidget {
   final ChatRoom? room;

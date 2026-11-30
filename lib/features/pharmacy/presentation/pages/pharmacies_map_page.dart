@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:pharmanet/core/providers/location_provider.dart';
-import 'package:pharmanet/core/providers/pharmacy_provider.dart';
-import 'package:pharmanet/features/pharmacy/presentation/pages/pharmacy_detail_page.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/location_provider.dart';
+import 'package:servicebook/core/providers/pharmacy_provider.dart';
+import 'package:servicebook/features/pharmacy/presentation/pages/pharmacy_detail_page.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class PharmaciesMapPage extends ConsumerStatefulWidget {
   const PharmaciesMapPage({super.key});
@@ -97,7 +97,7 @@ class _PharmaciesMapPageState extends ConsumerState<PharmaciesMapPage> {
               TileLayer(
                 urlTemplate:
                     "https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=OXGDnCyEJ8tiuGk90AKp",
-                userAgentPackageName: 'com.blackginger.pharmanet',
+                userAgentPackageName: 'com.blackginger.servicebook',
               ),
               MarkerLayer(markers: markers),
               RichAttributionWidget(

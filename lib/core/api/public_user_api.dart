@@ -1,4 +1,4 @@
-// import 'package:pharmanet/core/models/pharmacy.dart';
+// import 'package:servicebook/core/models/pharmacy.dart';
 // import 'package:supabase_flutter/supabase_flutter.dart';
 
 // import '../models/api_models.dart';

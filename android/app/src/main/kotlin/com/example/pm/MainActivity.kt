@@ -1,4 +1,4 @@
-package com.alyahsoftware.pharmanet
+package com.alyahsoftware.servicebook
 
 import io.flutter.embedding.android.FlutterActivity
 

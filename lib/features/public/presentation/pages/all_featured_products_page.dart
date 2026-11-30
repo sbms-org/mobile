@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/providers/product_provider.dart';
-import 'package:pharmanet/core/models/product_model.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/widgets/shared/product_card.dart';
+import 'package:servicebook/core/providers/product_provider.dart';
+import 'package:servicebook/core/models/product_model.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/widgets/shared/product_card.dart';
 
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class AllFeaturedProductsPage extends ConsumerStatefulWidget {
   const AllFeaturedProductsPage({super.key});

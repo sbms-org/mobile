@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -22,7 +22,7 @@ class SplashPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'PharmaNet',
+                  'ServiceBook',
                   style: GoogleFonts.poppins(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,

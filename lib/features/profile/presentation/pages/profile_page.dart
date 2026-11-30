@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/api/auth_api.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/core/providers/loyalty_provider.dart';
-import 'package:pharmanet/core/providers/privacy_conditions_provider.dart';
-import 'package:pharmanet/features/auth/presentation/pages/auth_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/edit_profile_page.dart';
-import 'package:pharmanet/features/profile/presentation/pages/loyalty_points_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/registration_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/dashboard_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/pending_page.dart';
-import 'package:pharmanet/core/constants/app_constants.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/language_selection_dialog.dart';
+import 'package:servicebook/core/api/auth_api.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/core/providers/loyalty_provider.dart';
+import 'package:servicebook/core/providers/privacy_conditions_provider.dart';
+import 'package:servicebook/features/auth/presentation/pages/auth_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:servicebook/features/profile/presentation/pages/loyalty_points_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/registration_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/dashboard_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/pending_page.dart';
+import 'package:servicebook/core/constants/app_constants.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/language_selection_dialog.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/models/profile_model.dart';
 import 'shipping_address_page.dart';
@@ -23,9 +23,9 @@ import 'security_page.dart';
 import 'help_center_page.dart';
 import 'about_us_page.dart';
 import 'privacy_policy_page.dart';
-import 'package:pharmanet/features/public/presentation/pages/notifications_page.dart';
-import 'package:pharmanet/core/providers/ui_provider.dart';
-import 'package:pharmanet/features/public/presentation/pages/public_home_page.dart';
+import 'package:servicebook/features/public/presentation/pages/notifications_page.dart';
+import 'package:servicebook/core/providers/ui_provider.dart';
+import 'package:servicebook/features/public/presentation/pages/public_home_page.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/order_stat_grid.dart';
 import '../widgets/action_grid.dart';
@@ -176,7 +176,7 @@ class ProfilePage extends ConsumerWidget {
           _buildMenuSection(context, [
             {
               'icon': Iconsax.info_circle,
-              'title': l10n.aboutPharmanet,
+              'title': l10n.aboutServiceBook,
               'onTap': () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const AboutUsPage()),

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/models/product_model.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/features/pharmacy/presentation/pages/product_details_page.dart';
-import 'package:pharmanet/core/providers/wishlist_provider.dart';
-import 'package:pharmanet/core/providers/promotion_provider.dart';
+import 'package:servicebook/core/models/product_model.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/features/pharmacy/presentation/pages/product_details_page.dart';
+import 'package:servicebook/core/providers/wishlist_provider.dart';
+import 'package:servicebook/core/providers/promotion_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -217,7 +217,7 @@ class ProductCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    product.manufacturer ?? 'PharmaNet',
+                    product.manufacturer ?? 'ServiceBook',
                     style: GoogleFonts.poppins(
                       fontSize: small ? 9 : 11,
                       color: AppColors.textSecondary,

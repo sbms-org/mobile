@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:pharmanet/core/constants/app_constants.dart';
+import 'package:servicebook/core/constants/app_constants.dart';
 
 /// Helper class for handling product images and constructing proper image URLs
 class ImageHelper {

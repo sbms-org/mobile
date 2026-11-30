@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/add_edit_medication_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/medication_list_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/analytics_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/boost_product_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/transactions_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/chats_page.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/add_edit_medication_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/medication_list_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/analytics_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/boost_product_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/transactions_page.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/chats_page.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class PharmacistActionGrid extends StatelessWidget {
   const PharmacistActionGrid({super.key});

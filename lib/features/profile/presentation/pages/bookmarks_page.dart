@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/providers/bookmark_provider.dart';
-import 'package:pharmanet/features/pharmacy/presentation/pages/pharmacy_detail_page.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/bookmark_provider.dart';
+import 'package:servicebook/features/pharmacy/presentation/pages/pharmacy_detail_page.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class BookmarksPage extends ConsumerWidget {

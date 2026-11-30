@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:pharmanet/core/models/profile_model.dart';
+import 'package:servicebook/core/models/profile_model.dart';
 
 part 'product_model.freezed.dart';
 part 'product_model.g.dart';

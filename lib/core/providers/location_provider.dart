@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:pharmanet/core/services/location_service.dart';
-import 'package:pharmanet/core/utils/logger.dart';
+import 'package:servicebook/core/services/location_service.dart';
+import 'package:servicebook/core/utils/logger.dart';
 
 final locationProvider = StateNotifierProvider<LocationNotifier, LocationState>(
   (ref) {

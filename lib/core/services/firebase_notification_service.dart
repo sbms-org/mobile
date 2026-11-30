@@ -44,14 +44,14 @@ class FirebaseNotificationService {
   }
 
   static Future<void> _setupLocalNotifications() async {
-    const androidSettings = AndroidInitializationSettings('@mipharmanetap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings('@miservicebookap/ic_launcher');
     const iosSettings = DarwinInitializationSettings();
     const settings = InitializationSettings(android: androidSettings, iOS: iosSettings);
 
     await _localNotifications.initialize(settings);
 
     const channel = AndroidNotificationChannel(
-      'pharmanets_notifications',
+      'servicebooks_notifications',
       'PMS Notifications',
       description: 'Property Management System notifications',
       importance: Importance.high,
@@ -85,7 +85,7 @@ class FirebaseNotificationService {
       message.notification?.body,
       const NotificationDetails(
         android: AndroidNotificationDetails(
-          'pharmanets_notifications',
+          'servicebooks_notifications',
           'PMS Notifications',
           importance: Importance.high,
           priority: Priority.high,

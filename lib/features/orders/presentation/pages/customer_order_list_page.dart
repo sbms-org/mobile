@@ -6,9 +6,9 @@ import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/providers/order_provider.dart';
 import '../../../../core/models/order_model.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/features/auth/presentation/pages/auth_page.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/features/auth/presentation/pages/auth_page.dart';
 import 'order_details_page.dart';
 
 class CustomerOrderListPage extends ConsumerStatefulWidget {

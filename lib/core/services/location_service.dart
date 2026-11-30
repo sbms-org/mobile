@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:pharmanet/core/utils/logger.dart';
+import 'package:servicebook/core/utils/logger.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
