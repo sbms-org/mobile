@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 
 
 class PaymentMethodSelector extends StatelessWidget {

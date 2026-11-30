@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HelpCenterPage extends StatelessWidget {
   const HelpCenterPage({super.key});
 
-  final String _docsBaseUrl = 'https://docs.pharmanet.bilsul.com';
+  final String _docsBaseUrl = 'https://docs.servicebook.bilsul.com';
 
   Future<void> _launchUrl(String url) async {
     final Uri uri = Uri.parse(url);

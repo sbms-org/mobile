@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../api/order_api.dart';
 import '../models/order_model.dart';
-import 'package:pharmanet/core/providers/auth_provider.dart';
+import 'package:servicebook/core/providers/auth_provider.dart';
 
 class OrdersNotifier extends StateNotifier<AsyncValue<List<Order>>> {
   final OrderApi _api;

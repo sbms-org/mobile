@@ -4,9 +4,9 @@
 
 ### Added
 - **Manual payment methods** — sellers can configure Bank Transfer, Chapa, Telebirr, and CBE Birr; customers pay externally and upload a receipt
-- **Payment verification** — pharmacists review uploaded receipts and approve or reject them from the order detail page
-- **Seller payment settings** — manage your pharmacy's payment methods and set a default from Settings
-- **Payment tracking** — order timeline now shows receipt upload and verification steps so customers always know where their payment stands
+- **Payment verification** — service providers review uploaded receipts and approve or reject them from the booking detail page
+- **Seller payment settings** — manage your service provider's payment methods and set a default from Settings
+- **Payment tracking** — booking timeline now shows receipt upload and verification steps so customers always know where their payment stands
 
 ### Changed
 - All payments are now receipt-based — no automated gateway integrations, giving sellers full control over verification
@@ -24,7 +24,7 @@
 ### ✨ Improved
 - **Smarter plan display** — quarterly plans are highlighted as "Most Popular" and yearly plans as "Best Value" when subscribing
 - **Progress bars now accurate** — your subscription progress bar shows the right timeline for your specific plan (30, 90, or 365 days)
-- **Cleaner landing page** — removed the Admin Center card from "Ways to Use PharmaNet" since it's for internal use only
+- **Cleaner landing page** — removed the Admin Center card from "Ways to Use ServiceBook" since it's for internal use only
 
 ### 🔧 Fixed
 - Subscription end dates now calculate correctly for all plan types
@@ -42,7 +42,7 @@
 ### Added
 - Multi-language support (English / Amharic)
 - Dark mode toggle
-- Pharmacy verification badge display
+- Service Provider verification badge display
 
 ### Changed
 - Improved loading states and skeleton screens
@@ -50,8 +50,8 @@
 ## v1.9.4 - 2026-05-10
 
 ### Added
-- Emergency pharmacy locator
-- Share pharmacy details via external apps
+- Emergency service provider locator
+- Share service provider details via external apps
 
 ### Fixed
 - Session expiration handling
@@ -60,8 +60,8 @@
 
 ### Added
 - User authentication with phone number
-- Pharmacy search and filter system
-- Real-time chat with pharmacies
+- Service Provider search and filter system
+- Real-time chat with service providers
 - Favorites and recent searches
 - Push notifications for messages and updates
 

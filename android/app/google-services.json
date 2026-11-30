@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "927960675698",
-    "project_id": "pharmanet-5c66e",
-    "storage_bucket": "pharmanet-5c66e.firebasestorage.app"
+    "project_id": "servicebook-5c66e",
+    "storage_bucket": "servicebook-5c66e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:927960675698:android:efda7c0fac5f83a3aa59eb",
         "android_client_info": {
-          "package_name": "com.alyahsoftware.pharmanet"
+          "package_name": "com.alyahsoftware.servicebook"
         }
       },
       "oauth_client": [],

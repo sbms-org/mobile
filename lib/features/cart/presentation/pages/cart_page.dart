@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/providers/cart_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/features/auth/presentation/pages/auth_page.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/providers/cart_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/features/auth/presentation/pages/auth_page.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
-import 'package:pharmanet/features/cart/presentation/pages/checkout_page.dart';
+import 'package:servicebook/features/cart/presentation/pages/checkout_page.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class CartPage extends ConsumerWidget {
@@ -278,7 +278,7 @@ class CartPage extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  item.product.manufacturer ?? 'PharmaNet',
+                  item.product.manufacturer ?? 'ServiceBook',
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     color: AppColors.textSecondary,

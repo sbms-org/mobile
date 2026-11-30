@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-// import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/widgets/shared/custom_button.dart'; // if you have one
+// import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/widgets/shared/custom_button.dart'; // if you have one
 
 class EmptyState extends StatelessWidget {
   final IconData icon;

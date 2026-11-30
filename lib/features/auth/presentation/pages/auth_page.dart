@@ -1,10 +1,10 @@
-import 'package:pharmanet/core/api/auth_api.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/api/auth_api.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pharmanet/widgets/shared/curved_header.dart';
+import 'package:servicebook/widgets/shared/curved_header.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'root_page.dart';
 

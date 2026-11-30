@@ -21,7 +21,7 @@ class ForceUpdatePage extends StatelessWidget {
 
   Future<void> _openPlayStore() async {
     final uri = Uri.parse(
-      'https://play.google.com/store/apps/details?id=com.pharmanet.app',
+      'https://play.google.com/store/apps/details?id=com.servicebook.app',
     );
     if (await canLaunchUrl(uri)) await launchUrl(uri, mode: LaunchMode.externalApplication);
   }

@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/product_model.dart';
-import 'package:pharmanet/core/models/profile_model.dart';
-import 'package:pharmanet/core/providers/cart_provider.dart';
-import 'package:pharmanet/core/providers/pharmacy_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/chat_detail_page.dart';
-import 'package:pharmanet/features/cart/presentation/pages/checkout_page.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/product_model.dart';
+import 'package:servicebook/core/models/profile_model.dart';
+import 'package:servicebook/core/providers/cart_provider.dart';
+import 'package:servicebook/core/providers/pharmacy_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/chat_detail_page.dart';
+import 'package:servicebook/features/cart/presentation/pages/checkout_page.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 
 class ProductBottomBar extends ConsumerWidget {
   final Product product;

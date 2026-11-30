@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/services/payment_service.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/services/payment_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/core/utils/logger.dart';
-import 'package:pharmanet/features/auth/presentation/pages/root_page.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/utils/logger.dart';
+import 'package:servicebook/features/auth/presentation/pages/root_page.dart';
 
 class PaymentSuccessPage extends StatefulWidget {
   const PaymentSuccessPage({super.key});

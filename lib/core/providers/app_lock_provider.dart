@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:pharmanet/core/api/security_settings_api.dart';
-import 'package:pharmanet/core/models/security_settings_model.dart';
+import 'package:servicebook/core/api/security_settings_api.dart';
+import 'package:servicebook/core/models/security_settings_model.dart';
 
 enum AppLockStatus { locked, unlocked, lockout }
 

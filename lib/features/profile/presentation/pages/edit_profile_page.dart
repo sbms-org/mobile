@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/models/profile_model.dart';
-import 'package:pharmanet/widgets/shared/app_loading_screen.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_loading_screen.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 import 'package:image_picker/image_picker.dart';
 
 class EditProfilePage extends ConsumerStatefulWidget {

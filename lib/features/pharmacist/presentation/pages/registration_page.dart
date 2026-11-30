@@ -7,14 +7,14 @@ import 'dart:typed_data';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pharmanet/core/api/pharmacy_api.dart';
-import 'package:pharmanet/core/providers/ui_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/core/services/location_service.dart';
+import 'package:servicebook/core/api/pharmacy_api.dart';
+import 'package:servicebook/core/providers/ui_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/core/services/location_service.dart';
 import '../../../../core/constants/app_colors.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class PharmacistRegistrationPage extends ConsumerStatefulWidget {
   const PharmacistRegistrationPage({super.key});

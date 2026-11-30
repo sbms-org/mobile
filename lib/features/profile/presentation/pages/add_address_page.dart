@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/models/address_model.dart';
-import 'package:pharmanet/core/providers/address_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/widgets/shared/custom_button.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/models/address_model.dart';
+import 'package:servicebook/core/providers/address_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/widgets/shared/custom_button.dart';
 
 class AddAddressPage extends ConsumerStatefulWidget {
   final Address? address;

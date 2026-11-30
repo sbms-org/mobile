@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/api/auth_api.dart';
-import 'package:pharmanet/features/auth/presentation/pages/auth_page.dart';
-import 'package:pharmanet/core/providers/ui_provider.dart';
+import 'package:servicebook/core/api/auth_api.dart';
+import 'package:servicebook/features/auth/presentation/pages/auth_page.dart';
+import 'package:servicebook/core/providers/ui_provider.dart';
 import '../../../../core/constants/app_colors.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class PharmacistPendingPage extends ConsumerWidget {
   final String status;

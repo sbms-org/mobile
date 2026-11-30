@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key});

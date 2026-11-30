@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/routes/app_routes.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/routes/app_routes.dart';
 
 class LoginPromptModal {
   static void show(

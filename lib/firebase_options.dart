@@ -44,26 +44,26 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyBhWkEuJ-e9W76mhtaOku5n1Dn274O8ZEs',
     appId: '1:927960675698:android:efda7c0fac5f83a3aa59eb',
     messagingSenderId: '927960675698',
-    projectId: 'pharmanet-5c66e',
-    storageBucket: 'pharmanet-5c66e.firebasestorage.app',
+    projectId: 'servicebook-5c66e',
+    storageBucket: 'servicebook-5c66e.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyArUOcXQDmIq2Y1Mv1QZtV13QgdgTnuF8M',
     appId: '1:927960675698:ios:996bc453f281ec1aaa59eb',
     messagingSenderId: '927960675698',
-    projectId: 'pharmanet-5c66e',
-    storageBucket: 'pharmanet-5c66e.firebasestorage.app',
-    iosBundleId: 'com.alyahsoftware.pharmanet',
+    projectId: 'servicebook-5c66e',
+    storageBucket: 'servicebook-5c66e.firebasestorage.app',
+    iosBundleId: 'com.alyahsoftware.servicebook',
   );
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyCYo91PYzEVYOUhJN3sYcGNfrtogQ9hg20',
     appId: '1:927960675698:web:5c7a284c61f29e0eaa59eb',
     messagingSenderId: '927960675698',
-    projectId: 'pharmanet-5c66e',
-    authDomain: 'pharmanet-5c66e.firebaseapp.com',
-    storageBucket: 'pharmanet-5c66e.firebasestorage.app',
+    projectId: 'servicebook-5c66e',
+    authDomain: 'servicebook-5c66e.firebaseapp.com',
+    storageBucket: 'servicebook-5c66e.firebasestorage.app',
     measurementId: 'G-29Z12NSRDP',
   );
 
@@ -71,18 +71,18 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyArUOcXQDmIq2Y1Mv1QZtV13QgdgTnuF8M',
     appId: '1:927960675698:ios:996bc453f281ec1aaa59eb',
     messagingSenderId: '927960675698',
-    projectId: 'pharmanet-5c66e',
-    storageBucket: 'pharmanet-5c66e.firebasestorage.app',
-    iosBundleId: 'com.alyahsoftware.pharmanet',
+    projectId: 'servicebook-5c66e',
+    storageBucket: 'servicebook-5c66e.firebasestorage.app',
+    iosBundleId: 'com.alyahsoftware.servicebook',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyCYo91PYzEVYOUhJN3sYcGNfrtogQ9hg20',
     appId: '1:927960675698:web:1dd46a5e0346c652aa59eb',
     messagingSenderId: '927960675698',
-    projectId: 'pharmanet-5c66e',
-    authDomain: 'pharmanet-5c66e.firebaseapp.com',
-    storageBucket: 'pharmanet-5c66e.firebasestorage.app',
+    projectId: 'servicebook-5c66e',
+    authDomain: 'servicebook-5c66e.firebaseapp.com',
+    storageBucket: 'servicebook-5c66e.firebasestorage.app',
     measurementId: 'G-PDBVQJQ7GG',
   );
 

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/providers/pharmacy_provider.dart';
-import 'package:pharmanet/core/providers/product_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/features/pharmacist/presentation/pages/chat_detail_page.dart';
-import 'package:pharmanet/core/api/chat_api.dart';
-import 'package:pharmanet/core/providers/chat_provider.dart';
-import 'package:pharmanet/core/providers/profile_provider.dart';
-import 'package:pharmanet/core/providers/bookmark_provider.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
-import 'package:pharmanet/widgets/shared/product_card.dart';
-import 'package:pharmanet/core/models/profile_model.dart';
+import 'package:servicebook/core/providers/pharmacy_provider.dart';
+import 'package:servicebook/core/providers/product_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/features/pharmacist/presentation/pages/chat_detail_page.dart';
+import 'package:servicebook/core/api/chat_api.dart';
+import 'package:servicebook/core/providers/chat_provider.dart';
+import 'package:servicebook/core/providers/profile_provider.dart';
+import 'package:servicebook/core/providers/bookmark_provider.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
+import 'package:servicebook/widgets/shared/product_card.dart';
+import 'package:servicebook/core/models/profile_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/models/product_model.dart';
@@ -20,11 +20,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:pharmanet/core/providers/review_provider.dart';
-import 'package:pharmanet/core/models/seller_review_model.dart';
-import 'package:pharmanet/core/models/review_model.dart';
-import 'package:pharmanet/features/reviews/presentation/widgets/review_dialog.dart';
-import 'package:pharmanet/features/pharmacy/presentation/pages/product_details_page.dart';
+import 'package:servicebook/core/providers/review_provider.dart';
+import 'package:servicebook/core/models/seller_review_model.dart';
+import 'package:servicebook/core/models/review_model.dart';
+import 'package:servicebook/features/reviews/presentation/widgets/review_dialog.dart';
+import 'package:servicebook/features/pharmacy/presentation/pages/product_details_page.dart';
 import 'dart:ui';
 
 class PharmacyDetailPage extends ConsumerStatefulWidget {
@@ -594,7 +594,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
                   'Website',
                   AppColors.primary,
                   () =>
-                      _launchUrl('https://${pharmacy.storeSlug}.pharmanet.et'),
+                      _launchUrl('https://${pharmacy.storeSlug}.servicebook.et'),
                 ),
               ],
             ],

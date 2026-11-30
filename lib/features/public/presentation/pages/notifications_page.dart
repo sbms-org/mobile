@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/api/notification_api.dart';
-import 'package:pharmanet/core/providers/notification_provider.dart';
-import 'package:pharmanet/core/models/notification_model.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/api/notification_api.dart';
+import 'package:servicebook/core/providers/notification_provider.dart';
+import 'package:servicebook/core/models/notification_model.dart';
 
 class NotificationsPage extends ConsumerWidget {
   const NotificationsPage({super.key});

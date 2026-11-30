@@ -48,9 +48,9 @@ class ChapaService {
           'callback_url': callbackUrl ?? PaymentConfig.callbackUrl,
           'return_url': returnUrl ?? PaymentConfig.returnUrl,
           'customization': {
-            'title': 'PharmaNet',
+            'title': 'ServiceBook',
             'description': 'Payment for medical orders',
-            'logo': PaymentConfig.pharmanetLogo,
+            'logo': PaymentConfig.servicebookLogo,
           },
         }),
       );

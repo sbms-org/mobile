@@ -1,11 +1,11 @@
 {
-    "name": "pharmanet",
+    "name": "servicebook",
     "short_name": "pm",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Verified Pharmacies Network and Search Platform",
+    "description": "Verified Service Providers Network and Search Platform",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

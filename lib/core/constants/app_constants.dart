@@ -105,9 +105,9 @@ class AppConstants {
   
   // Update / Force Update
   static const String googlePlayUrl =
-      'https://play.google.com/store/apps/details?id=com.pharmanet.app';
+      'https://play.google.com/store/apps/details?id=com.servicebook.app';
   static const String websiteDownloadUrl =
-      'https://github.com/pharmanet-org/mobile-releases/releases/latest';
+      'https://github.com/servicebook-org/mobile-releases/releases/latest';
 
   // Error Messages
   static const String networkError = 'Network error. Please check your connection.';

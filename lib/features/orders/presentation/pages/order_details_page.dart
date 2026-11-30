@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pharmanet/core/providers/order_provider.dart';
-import 'package:pharmanet/core/providers/review_provider.dart';
-import 'package:pharmanet/features/pharmacy/presentation/pages/product_details_page.dart';
-import 'package:pharmanet/features/reviews/presentation/widgets/review_dialog.dart';
+import 'package:servicebook/core/providers/order_provider.dart';
+import 'package:servicebook/core/providers/review_provider.dart';
+import 'package:servicebook/features/pharmacy/presentation/pages/product_details_page.dart';
+import 'package:servicebook/features/reviews/presentation/widgets/review_dialog.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class OrderDetailsPage extends ConsumerWidget {

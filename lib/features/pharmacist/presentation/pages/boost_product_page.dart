@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/providers/featured_product_provider.dart';
-import 'package:pharmanet/core/providers/pharmacist_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/core/services/subscription_service.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/featured_product_provider.dart';
+import 'package:servicebook/core/providers/pharmacist_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/core/services/subscription_service.dart';
 
 class BoostProductPage extends ConsumerWidget {
   const BoostProductPage({super.key});
@@ -113,7 +113,7 @@ class BoostProductPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Full subscription & product boosting management is available on the PharmaNet Seller Web Platform.',
+                  'Full subscription & product boosting management is available on the ServiceBook Seller Web Platform.',
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: AppColors.textSecondary,
@@ -476,7 +476,7 @@ class BoostProductPage extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Manage subscriptions, boost products, and track analytics on the PharmaNet Seller Web Platform at pharmanet-seller.vercel.app',
+            'Manage subscriptions, boost products, and track analytics on the ServiceBook Seller Web Platform at servicebook-seller.vercel.app',
             textAlign: TextAlign.center,
             style: GoogleFonts.poppins(
               color: Colors.white.withOpacity(0.9),
@@ -528,21 +528,21 @@ class BoostProductPage extends ConsumerWidget {
         'Upgrade or change your subscription plan',
         'Manage auto-renewal settings',
         'View payment history and invoices',
-        'All subscription management is available on the PharmaNet Seller Web Platform.',
+        'All subscription management is available on the ServiceBook Seller Web Platform.',
       ],
       'boosting': [
         'Choose products to boost and feature',
         'Select boost duration (30, 90, 180, or 365 days)',
         'View performance analytics for boosted products',
         'Manage active boosts and extend duration',
-        'All product boosting is available on the PharmaNet Seller Web Platform.',
+        'All product boosting is available on the ServiceBook Seller Web Platform.',
       ],
       'platform': [
         'Full subscription management',
         'Product boosting & featured placements',
         'Detailed sales & performance analytics',
         'Inventory & order management',
-        'Visit pharmanet-seller.vercel.app to access all seller features.',
+        'Visit servicebook-seller.vercel.app to access all seller features.',
       ],
     };
 
@@ -581,7 +581,7 @@ class BoostProductPage extends ConsumerWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'This feature requires the PharmaNet Seller Web Platform.',
+                      'This feature requires the ServiceBook Seller Web Platform.',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: AppColors.primary,

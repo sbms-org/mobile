@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
 
 class CartSummary extends StatelessWidget {
   final double subtotal;

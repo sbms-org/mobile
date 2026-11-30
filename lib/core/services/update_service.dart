@@ -20,7 +20,7 @@ class UpdateInfo {
 
 class UpdateService {
   static const String _apiUrl =
-      'https://api.github.com/repos/pharmanet-org/mobile-releases/releases/latest';
+      'https://api.github.com/repos/servicebook-org/mobile-releases/releases/latest';
   static const String _lastSeenVersionKey = 'last_seen_version';
 
   static Future<UpdateInfo?> checkForUpdate() async {
@@ -48,7 +48,7 @@ class UpdateService {
           releaseTitle: releaseTitle,
           releaseNotes: releaseNotes,
           downloadUrl:
-              'https://github.com/pharmanet-org/mobile-releases/releases/tag/$tagName',
+              'https://github.com/servicebook-org/mobile-releases/releases/tag/$tagName',
         );
       }
 

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:pharmanet/core/api/security_settings_api.dart';
-import 'package:pharmanet/core/models/security_settings_model.dart';
+import 'package:servicebook/core/api/security_settings_api.dart';
+import 'package:servicebook/core/models/security_settings_model.dart';
 
 final securitySettingsProvider = StateNotifierProvider<SecuritySettingsNotifier, AsyncValue<SecuritySettings?>>(
   (ref) => SecuritySettingsNotifier(ref.read(securitySettingsApiProvider)),

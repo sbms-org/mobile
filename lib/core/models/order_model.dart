@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:pharmanet/core/models/profile_model.dart';
-import 'package:pharmanet/core/models/product_model.dart';
+import 'package:servicebook/core/models/profile_model.dart';
+import 'package:servicebook/core/models/product_model.dart';
 
 part 'order_model.freezed.dart';
 part 'order_model.g.dart';

@@ -7,9 +7,9 @@ import '../../../../core/providers/pharmacist_provider.dart';
 import '../../../../core/services/pharmacist_service.dart';
 import '../../../../core/models/product_model.dart';
 import 'add_edit_medication_page.dart';
-import 'package:pharmanet/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
-import 'package:pharmanet/widgets/shared/app_toast.dart';
+import 'package:servicebook/features/pharmacist/presentation/widgets/pharmacist_page_header.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
+import 'package:servicebook/widgets/shared/app_toast.dart';
 
 class PharmacistMedicationListPage extends ConsumerStatefulWidget {
   const PharmacistMedicationListPage({super.key});

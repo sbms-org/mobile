@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pinput/pinput.dart';
-import 'package:pharmanet/core/constants/app_colors.dart';
-import 'package:pharmanet/core/providers/app_lock_provider.dart';
-import 'package:pharmanet/l10n/generated/L10n.dart';
+import 'package:servicebook/core/constants/app_colors.dart';
+import 'package:servicebook/core/providers/app_lock_provider.dart';
+import 'package:servicebook/l10n/generated/L10n.dart';
 
 class AppLockScreen extends ConsumerStatefulWidget {
   const AppLockScreen({super.key});
@@ -78,7 +78,7 @@ class _AppLockScreenState extends ConsumerState<AppLockScreen>
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'PharmaNet',
+                  'ServiceBook',
                   style: GoogleFonts.poppins(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
