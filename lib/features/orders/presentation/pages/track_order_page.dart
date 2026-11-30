@@ -80,7 +80,7 @@ class TrackOrderPage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l10n.orderIdLabel,
+                    l10n.bookingIdLabel,
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -141,7 +141,7 @@ class TrackOrderPage extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: Text(l10n.trackOrder),
+                child: Text(l10n.trackBooking),
               ),
             ],
           ),
@@ -204,7 +204,7 @@ class TrackOrderPage extends ConsumerWidget {
           const Icon(Iconsax.box, size: 80, color: Colors.grey),
           const SizedBox(height: 24),
           Text(
-            l10n.noOrdersFound,
+            l10n.noBookingsFound,
             style: GoogleFonts.poppins(
               fontSize: 20,
               fontWeight: FontWeight.bold,

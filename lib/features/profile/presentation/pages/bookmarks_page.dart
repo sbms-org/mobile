@@ -97,7 +97,7 @@ class BookmarksPage extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              l10n.saveYourFavoritePharmacies,
+              l10n.saveYourFavoriteServiceProviders,
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 16,

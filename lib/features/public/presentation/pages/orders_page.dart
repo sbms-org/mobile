@@ -34,15 +34,15 @@ class OrdersPage extends ConsumerWidget {
     final l10n = L10n.of(context);
     switch (status.toLowerCase()) {
       case 'pending':
-        return l10n.orderStatusPlaced;
+        return l10n.bookingStatusPlaced;
       case 'processing':
       case 'confirmed':
         return 'Preparing';
       case 'dispensed':
       case 'shipped':
-        return l10n.orderStatusInTransit;
+        return l10n.bookingStatusInTransit;
       case 'delivered':
-        return l10n.orderStatusDelivered;
+        return l10n.bookingStatusDelivered;
       case 'cancelled':
         return 'Cancelled';
       default:
@@ -78,7 +78,7 @@ class OrdersPage extends ConsumerWidget {
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 16),
                                 child: Text(
-                                  l10n.orderHistory,
+                                  l10n.bookingHistory,
                                   style: GoogleFonts.poppins(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -170,7 +170,7 @@ class OrdersPage extends ConsumerWidget {
         titlePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         centerTitle: false,
         title: Text(
-          l10n.myOrders,
+          l10n.myBookings,
           style: GoogleFonts.poppins(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -304,7 +304,7 @@ class OrdersPage extends ConsumerWidget {
               ),
             ),
             child: Text(
-              l10n.viewOrderDetails,
+              l10n.viewBookingDetails,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -317,11 +317,11 @@ class OrdersPage extends ConsumerWidget {
     final l10n = L10n.of(context);
     return Row(
       children: [
-        _buildStep(true, l10n.orderStatusPlaced),
+        _buildStep(true, l10n.bookingStatusPlaced),
         _buildConnector(activeStep >= 2),
-        _buildStep(activeStep >= 2, l10n.orderStatusTransit),
+        _buildStep(activeStep >= 2, l10n.bookingStatusTransit),
         _buildConnector(activeStep >= 3),
-        _buildStep(activeStep >= 3, l10n.orderStatusArrived),
+        _buildStep(activeStep >= 3, l10n.bookingStatusArrived),
       ],
     );
   }

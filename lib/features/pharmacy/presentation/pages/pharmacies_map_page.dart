@@ -36,7 +36,7 @@ class _PharmaciesMapPageState extends ConsumerState<PharmaciesMapPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.nearbyPharmaciesMap),
+        title: Text(l10n.nearbyServiceProvidersMap),
         backgroundColor: AppColors.primary,
         elevation: 0,
       ),

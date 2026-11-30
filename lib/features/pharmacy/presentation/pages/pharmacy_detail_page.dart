@@ -119,7 +119,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
             children: [
               const Icon(Iconsax.danger, size: 64, color: AppColors.error),
               const SizedBox(height: 16),
-              Text(l10n.failedToLoadPharmacy),
+              Text(l10n.failedToLoadServiceProvider),
               TextButton(
                 onPressed: () =>
                     ref.refresh(pharmacyDetailsProvider(widget.sellerId)),
@@ -465,7 +465,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  pharmacy.storeDescription ?? l10n.defaultPharmacyDescription,
+                  pharmacy.storeDescription ?? l10n.defaultServiceProviderDescription,
                   style: GoogleFonts.poppins(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -501,7 +501,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
           ),
           const SizedBox(width: 12),
           _buildStatItem(
-            l10n.ordersLabel,
+            l10n.bookingsLabel,
             pharmacy.totalOrders.toString(),
             Iconsax.bag_tick,
             Colors.green,
@@ -1219,7 +1219,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
                       onSubmitted: (value) =>
                           setState(() => _searchQuery = value),
                       decoration: InputDecoration(
-                        hintText: l10n.searchInPharmacy,
+                        hintText: l10n.searchInServiceProvider,
                         hintStyle: GoogleFonts.poppins(
                           fontSize: 13,
                           color: Colors.grey,
@@ -1251,7 +1251,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
                 separatorBuilder: (context, index) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   if (index == 0)
-                    return _buildCategoryChip(null, l10n.allMedicines);
+                    return _buildCategoryChip(null, l10n.allServices);
                   final cat = categoriesAsync.value![index - 1];
                   return _buildCategoryChip(cat.id, cat.name);
                 },
@@ -1308,7 +1308,7 @@ class _PharmacyDetailPageState extends ConsumerState<PharmacyDetailPage> {
                   Icon(Iconsax.box, size: 60, color: Colors.grey.shade300),
                   const SizedBox(height: 16),
                   Text(
-                    l10n.noProductsFound,
+                    l10n.noServicesFound,
                     style: GoogleFonts.poppins(
                       color: Colors.grey,
                       fontSize: 16,

@@ -242,7 +242,7 @@ class _PharmacistRegistrationPageState
       body: Column(
         children: [
           PharmacistPageHeader(
-            title: l10n.registerPharmacy,
+            title: l10n.registerServiceProvider,
             showBackButton: true,
           ),
           Expanded(
@@ -296,12 +296,12 @@ class _PharmacistRegistrationPageState
                               ],
                             ),
                           ),
-                          _buildSectionTitle(l10n.pharmacyProfile),
+                          _buildSectionTitle(l10n.serviceProviderProfile),
                           const SizedBox(height: 16),
                           _buildTextField(
                             context: context,
                             controller: _pharmacyNameController,
-                            label: l10n.pharmacyName,
+                            label: l10n.serviceProviderName,
                             icon: Iconsax.shop,
                           ),
                           const SizedBox(height: 16),
@@ -312,7 +312,7 @@ class _PharmacistRegistrationPageState
                               _buildTextField(
                                 context: context,
                                 controller: _pharmacyAddressController,
-                                label: l10n.pharmacyAddress,
+                                label: l10n.serviceProviderAddress,
                                 icon: Iconsax.location,
                                 onChanged: _onAddressChanged,
                               ),
@@ -397,7 +397,7 @@ class _PharmacistRegistrationPageState
                           _buildTextField(
                             context: context,
                             controller: _pharmacyLicenseNumberController,
-                            label: l10n.pharmacyLicenseNumber,
+                            label: l10n.serviceProviderLicenseNumber,
                             icon: Iconsax.card,
                           ),
                           const SizedBox(height: 16),
@@ -439,7 +439,7 @@ class _PharmacistRegistrationPageState
                           const SizedBox(height: 16),
                           _buildDocPicker(
                             context,
-                            l10n.pharmacyLicense,
+                            l10n.serviceProviderLicense,
                             _pharmacyLicenseFile,
                             () => _pickImage('pharmacy_license'),
                             () => _removeImage('pharmacy_license'),
@@ -447,7 +447,7 @@ class _PharmacistRegistrationPageState
                           const SizedBox(height: 12),
                           _buildDocPicker(
                             context,
-                            l10n.pharmacistLicense,
+                            l10n.serviceProviderLicense,
                             _pharmacistLicenseFile,
                             () => _pickImage('pharmacist_license'),
                             () => _removeImage('pharmacist_license'),

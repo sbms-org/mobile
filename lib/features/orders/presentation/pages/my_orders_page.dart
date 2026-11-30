@@ -82,7 +82,7 @@ class _MyOrdersPageState extends ConsumerState<MyOrdersPage> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          l10n.myOrders,
+          l10n.myBookings,
           style: GoogleFonts.poppins(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: AppColors.primary,
@@ -169,7 +169,7 @@ class _MyOrdersPageState extends ConsumerState<MyOrdersPage> {
           Icon(Iconsax.receipt_search, size: 64, color: Colors.grey[300]),
           const SizedBox(height: 16),
           Text(
-            l10n.noOrdersFound,
+            l10n.noBookingsFound,
             style: GoogleFonts.poppins(color: Colors.grey[500]),
           ),
         ],

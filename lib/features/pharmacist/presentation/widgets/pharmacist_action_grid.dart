@@ -52,9 +52,9 @@ class PharmacistActionGrid extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildActionItem(Iconsax.box, l10n.inventory, AppColors.primary, PharmacistMedicationListPage(), context),
-              _buildActionItem(Iconsax.add_square, l10n.addMedicine, AppColors.primary, AddEditMedicationPage(), context),
+              _buildActionItem(Iconsax.add_square, l10n.addService, AppColors.primary, AddEditMedicationPage(), context),
               _buildActionItem(Iconsax.chart_2, l10n.analytics, AppColors.primary, const AnalyticsPage(), context),
-              _buildActionItem(Iconsax.star, l10n.boostProduct, Colors.amber, const BoostProductPage(), context),
+              _buildActionItem(Iconsax.star, l10n.boostService, Colors.amber, const BoostProductPage(), context),
               _buildActionItem(Icons.payment, l10n.transactions, AppColors.primary, const TransactionsPage(), context),
               _buildActionItem(Iconsax.messages, l10n.chats, AppColors.primary, const ChatsPage(), context),
             ],

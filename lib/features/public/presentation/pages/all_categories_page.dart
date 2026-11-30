@@ -343,7 +343,7 @@ class _CategoryProductsSheetState extends ConsumerState<CategoryProductsSheet> {
                 ),
               ),
               Text(
-                l10n.availableProducts,
+                l10n.availableServices,
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   color: AppColors.textSecondary,
@@ -395,7 +395,7 @@ class _CategoryProductsSheetState extends ConsumerState<CategoryProductsSheet> {
           const Icon(Iconsax.box, size: 64, color: Colors.grey),
           const SizedBox(height: 16),
           Text(
-            l10n.noProductsFound,
+            l10n.noServicesFound,
             style: GoogleFonts.poppins(color: Colors.grey),
           ),
         ],

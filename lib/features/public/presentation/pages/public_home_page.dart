@@ -74,7 +74,7 @@ class _PublicHomePageState extends ConsumerState<PublicHomePage> {
       BottomNavigationBarItem(
         icon: const Icon(Iconsax.hospital),
         activeIcon: const Icon(Iconsax.hospital, color: AppColors.primary),
-        label: l10n.pharmacy,
+        label: l10n.serviceProvidersTab,
       ),
       if (!isSeller)
         BottomNavigationBarItem(

@@ -112,7 +112,7 @@ class _AboutUsPageState extends State<AboutUsPage> {
           const SizedBox(height: 20),
           const SizedBox(height: 8),
           Text(
-            l10n.trustedPharmacyPartner,
+            l10n.trustedServiceProviderPartner,
             style: GoogleFonts.poppins(
               fontSize: 14,
               color: AppColors.textSecondary,

@@ -135,7 +135,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
 
     final requiresPrescription = cart.any((item) => item.product.prescriptionRequired);
     if (requiresPrescription && _prescriptionFile == null) {
-      AppToast.error(context, l10n.prescriptionRequiredDesc);
+      AppToast.error(context, l10n.bookingRequestRequiredDesc);
       return;
     }
 
@@ -278,12 +278,12 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
               const SizedBox(height: 32),
             ],
 
-            _buildSectionHeader(l10n.orderSummary),
+            _buildSectionHeader(l10n.bookingSummary),
             _buildOrderItems(cart),
             const SizedBox(height: 32),
 
             if (requiresPrescription) ...[
-              _buildSectionHeader(l10n.uploadPrescription),
+              _buildSectionHeader(l10n.uploadBookingRequest),
               _buildPrescriptionUpload(),
               const SizedBox(height: 32),
             ],
@@ -439,7 +439,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                 children: [
                   const Icon(Iconsax.cloud_plus, color: AppColors.primary, size: 32),
                   const SizedBox(height: 8),
-                  Text(l10n.uploadPrescription, style: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                  Text(l10n.uploadBookingRequest, style: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w600)),
                 ],
               ),
       ),

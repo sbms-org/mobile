@@ -80,7 +80,7 @@ class _PharmacistProfileHeaderState
                     const Icon(Iconsax.verify, color: Colors.white, size: 14),
                     const SizedBox(width: 6),
                     Text(
-                      l10n.pharmacistPortal,
+                      l10n.serviceProviderPortal,
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -173,7 +173,7 @@ class _PharmacistProfileHeaderState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.joinAsPharmacist,
+          l10n.joinAsServiceProvider,
           style: GoogleFonts.poppins(
             fontSize: 28,
             fontWeight: FontWeight.w800,
@@ -183,7 +183,7 @@ class _PharmacistProfileHeaderState
         ),
         const SizedBox(height: 12),
         Text(
-          l10n.pharmacistHeaderDesc,
+          l10n.serviceProviderHeaderDesc,
           style: GoogleFonts.poppins(
             fontSize: 14,
             color: Colors.white.withOpacity(0.8),
@@ -208,7 +208,7 @@ class _PharmacistProfileHeaderState
   }
 
   Widget _buildPharmacistHeader(BuildContext context, Profile profile, L10n l10n) {
-    final pharmacyName = profile.pharmacy?.storeName ?? l10n.yourPharmacy;
+    final pharmacyName = profile.pharmacy?.storeName ?? l10n.yourServiceProvider;
     final pharmacistName = '${profile.firstName ?? ""} ${profile.lastName ?? ""}'.trim();
     final logoUrl = profile.pharmacy?.storeLogo;
     final status = profile.pharmacy?.approvalStatus ?? 'pending';
@@ -256,7 +256,7 @@ class _PharmacistProfileHeaderState
               ),
               const SizedBox(height: 4),
               Text(
-                pharmacistName.isEmpty ? l10n.manageProfile : l10n.pharmacistNameLabel(pharmacistName),
+                pharmacistName.isEmpty ? l10n.manageProfile : l10n.serviceProviderNameLabel(pharmacistName),
                 style: GoogleFonts.poppins(
                   fontSize: 14,
                   color: Colors.white.withOpacity(0.9),

@@ -119,7 +119,7 @@ class _PharmacistDashboardPageState
     return Column(
             children: [
               PharmacistPageHeader(
-                title: l10n.pharmacistDashboard,
+                title: l10n.serviceProviderDashboard,
                 actions: [
                   _buildHeaderIcon(Iconsax.notification, () {}),
                   const SizedBox(width: 12),
@@ -149,7 +149,7 @@ class _PharmacistDashboardPageState
                         _buildTopProductsSection(state, l10n),
                         const SizedBox(height: 32),
                         _buildSectionHeader(
-                          l10n.recentPrescriptionOrders,
+                          l10n.recentBookingRequestBookings,
                           () => setState(() => _currentIndex = 2),
                           l10n,
                         ),
@@ -452,13 +452,13 @@ class _PharmacistDashboardPageState
           Colors.blue,
         ),
         _buildStatCard(
-          l10n.pendingOrdersCount,
+          l10n.pendingBookingsCount,
           '${stats['pendingOrders'] ?? '0'}',
           Iconsax.receipt_2,
           Colors.orange,
         ),
         _buildStatCard(
-          l10n.totalMedications,
+          l10n.totalServices,
           '${stats['totalProducts'] ?? '0'}',
           Iconsax.box,
           Colors.green,

@@ -166,7 +166,7 @@ class WishlistPage extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              l10n.exploreProductsMessage,
+              l10n.exploreServicesMessage,
               style: GoogleFonts.poppins(
                 color: AppColors.textSecondary,
                 fontSize: 14,

@@ -125,7 +125,7 @@ class CartPage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            l10n.exploreMedicines,
+            l10n.exploreServices,
             style: GoogleFonts.poppins(
               color: AppColors.textSecondary,
             ),

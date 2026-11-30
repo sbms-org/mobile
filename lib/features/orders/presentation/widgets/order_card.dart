@@ -85,7 +85,7 @@ class OrderCard extends StatelessWidget {
                         ),
                       );
                     },
-                    child: Text(l10n.viewOrderDetails),
+                    child: Text(l10n.viewBookingDetails),
                   ),
                 ],
               ),

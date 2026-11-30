@@ -134,9 +134,9 @@ class ProfilePage extends ConsumerWidget {
               'icon': isPharmacist ? Iconsax.category : Iconsax.shop,
               'title': isPharmacist
                   ? (profile.pharmacy?.approvalStatus == 'approved'
-                      ? l10n.pharmacistDashboard
+                      ? l10n.serviceProviderDashboard
                       : l10n.checkAccountStatus)
-                  : l10n.registerPharmacy,
+                  : l10n.registerServiceProvider,
               'onTap': isAuthenticated
                   ? () => _handlePharmacyNavigation(context, ref, profile)
                   : null,
@@ -278,7 +278,7 @@ class ProfilePage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    l10n.firstOrderDeal,
+                    l10n.firstBookingDeal,
                     style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -287,7 +287,7 @@ class ProfilePage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    l10n.firstOrderDealDesc,
+                    l10n.firstBookingDealDesc,
                     style: GoogleFonts.poppins(
                       color: Colors.white.withOpacity(0.9),
                       fontSize: 12,
@@ -314,7 +314,7 @@ class ProfilePage extends ConsumerWidget {
             Icon(Iconsax.health, color: AppColors.primary),
             const SizedBox(width: 8),
             Text(
-              l10n.firstOrderDeal,
+              l10n.firstBookingDeal,
               style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
             ),
           ],
@@ -324,7 +324,7 @@ class ProfilePage extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              l10n.firstOrderDealDesc,
+              l10n.firstBookingDealDesc,
               style: GoogleFonts.poppins(fontSize: 14),
             ),
             const SizedBox(height: 16),

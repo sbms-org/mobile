@@ -111,7 +111,7 @@ class _PharmacistOrderListPageState
       body: Column(
         children: [
           PharmacistPageHeader(
-            title: l10n.orderManagement,
+            title: l10n.bookingManagement,
             showBackButton: widget.showBackButton,
           ),
           _buildStatusFilter(l10n),
@@ -216,7 +216,7 @@ class _PharmacistOrderListPageState
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                l10n.orderId(order.orderNumber),
+                l10n.bookingId(order.orderNumber),
                 style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
               ),
               _buildStatusBadge(statusKey, l10n),
@@ -329,7 +329,7 @@ class _PharmacistOrderListPageState
             Icon(Iconsax.receipt_search, size: 64, color: Colors.grey[300]),
             const SizedBox(height: 16),
             Text(
-              l10n.noOrdersFound,
+              l10n.noBookingsFound,
               style: GoogleFonts.poppins(color: Colors.grey[500]),
             ),
           ],
@@ -353,7 +353,7 @@ class _PharmacistOrderListPageState
       builder: (context) => AlertDialog(
         title: Text(l10n.updateStatus),
         content: Text(
-          l10n.markOrderAs(order.orderNumber, _getStatusLabel(newStatus, l10n)),
+          l10n.markBookingAs(order.orderNumber, _getStatusLabel(newStatus, l10n)),
         ),
         actions: [
           TextButton(
