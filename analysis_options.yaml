@@ -10,6 +10,10 @@
 analyzer:
   errors:
     invalid_annotation_target: ignore
+    # Flutter 3.50 marks `package:flutter/material.dart` deprecated in favour of
+    # the new material_ui package. The project intentionally stays on the stable
+    # material import used by the rest of the workspace.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**
