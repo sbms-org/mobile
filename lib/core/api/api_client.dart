@@ -1,0 +1,245 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+
+import '../config/app_config.dart';
+import '../utils/logger.dart';
+import '../services/secure_storage_service.dart';
+
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode;
+  final String? code;
+
+  ApiException(this.message, {this.statusCode, this.code});
+
+  @override
+  String toString() => message;
+}
+
+/// HTTP client for the SBMS Express API.
+///
+/// Every response is the standard envelope:
+/// success `{data, meta}`; failure `{error:{code,message,details}}`.
+/// The client unwraps `data`, rotates the refresh token on 401, and sends the
+/// stable device identifier and client platform on every request.
+class ApiClient {
+  ApiClient._();
+
+  static final ApiClient instance = ApiClient._();
+
+  final http.Client _client = http.Client();
+  Future<String?>? _refreshInFlight;
+
+  String get _platform {
+    if (AppConfig.platform == 'ios' || AppConfig.platform == 'android') {
+      return AppConfig.platform;
+    }
+    return defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android';
+  }
+
+  Future<Map<String, String>> _headers({
+    bool auth = true,
+    Map<String, String>? extra,
+  }) async {
+    final deviceId = await SecureStorageService.getDeviceId();
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'X-Device-ID': deviceId,
+      'X-Client-Platform': _platform,
+    };
+    if (auth) {
+      final token = await SecureStorageService.getAccessToken();
+      if (token != null && token.isNotEmpty) {
+        headers['Authorization'] = 'Bearer $token';
+      }
+    }
+    if (extra != null) headers.addAll(extra);
+    return headers;
+  }
+
+  Uri _uri(String path, [Map<String, dynamic>? query]) {
+    final uri = Uri.parse('${AppConfig.baseUrl}$path');
+    if (query == null || query.isEmpty) return uri;
+    final params = <String, String>{};
+    query.forEach((key, value) {
+      if (value != null) params[key] = value.toString();
+    });
+    return uri.replace(queryParameters: {...uri.queryParameters, ...params});
+  }
+
+  bool _skipsRefresh(String path) =>
+      path.startsWith('/auth/login') ||
+      path.startsWith('/auth/refresh') ||
+      path.startsWith('/auth/register') ||
+      path.startsWith('/auth/otp') ||
+      path.startsWith('/auth/password') ||
+      path.startsWith('/auth/mfa');
+
+  Future<dynamic> _send(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? query,
+    Map<String, String>? headers,
+    bool auth = true,
+    bool retry = true,
+  }) async {
+    final uri = _uri(path, query);
+    final request = http.Request(method, uri)
+      ..headers.addAll(await _headers(auth: auth, extra: headers));
+    if (body != null) request.body = jsonEncode(body);
+
+    AppLogger.d('$method $uri');
+    http.Response response;
+    try {
+      final streamed = await _client
+          .send(request)
+          .timeout(Duration(seconds: AppConfig.requestTimeout));
+      response = await http.Response.fromStream(streamed);
+    } on TimeoutException {
+      throw ApiException('Request timed out. Check your connection.');
+    } on SocketException {
+      throw ApiException('No internet connection.');
+    } on http.ClientException {
+      throw ApiException('Unable to reach the API.');
+    }
+
+    if (response.statusCode == 401 && auth && retry && !_skipsRefresh(path)) {
+      final refreshed = await _refresh();
+      if (refreshed) {
+        return _send(method, path,
+            body: body,
+            query: query,
+            headers: headers,
+            auth: auth,
+            retry: false);
+      }
+    }
+
+    return _decode(response);
+  }
+
+  dynamic _decode(http.Response response) {
+    if (response.statusCode == 204 || response.body.isEmpty) return null;
+    dynamic decoded;
+    try {
+      decoded = jsonDecode(response.body);
+    } catch (_) {
+      decoded = null;
+    }
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      if (decoded is Map<String, dynamic> && decoded.containsKey('data')) {
+        return decoded['data'];
+      }
+      return decoded;
+    }
+    String message = 'Request failed';
+    String? code;
+    if (decoded is Map<String, dynamic>) {
+      final error = decoded['error'];
+      if (error is Map<String, dynamic>) {
+        message = error['message']?.toString() ?? message;
+        code = error['code']?.toString();
+      } else {
+        message = decoded['message']?.toString() ?? message;
+      }
+    }
+    throw ApiException(message, statusCode: response.statusCode, code: code);
+  }
+
+  Future<bool> _refresh() async {
+    if (_refreshInFlight != null) {
+      final token = await _refreshInFlight;
+      return token != null;
+    }
+    _refreshInFlight = _doRefresh();
+    try {
+      return await _refreshInFlight != null;
+    } finally {
+      _refreshInFlight = null;
+    }
+  }
+
+  Future<String?> _doRefresh() async {
+    final refreshToken = await SecureStorageService.getRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty) return null;
+    try {
+      final response = await _client
+          .post(
+            _uri('/auth/refresh'),
+            headers: await _headers(auth: false),
+            body: jsonEncode({'refresh_token': refreshToken}),
+          )
+          .timeout(Duration(seconds: AppConfig.requestTimeout));
+      final data = _decode(response);
+      if (data is Map<String, dynamic> && data['access_token'] != null) {
+        await SecureStorageService.saveTokens(
+          accessToken: data['access_token'].toString(),
+          refreshToken: data['refresh_token']?.toString(),
+        );
+        return data['access_token'].toString();
+      }
+    } catch (error) {
+      AppLogger.w('Token refresh failed: $error');
+      await SecureStorageService.clearSession();
+    }
+    return null;
+  }
+
+  Future<dynamic> get(
+    String path, {
+    Map<String, dynamic>? query,
+    bool auth = true,
+  }) =>
+      _send('GET', path, query: query, auth: auth);
+
+  Future<dynamic> post(
+    String path, {
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? query,
+    bool auth = true,
+    bool idempotent = false,
+    Map<String, String>? headers,
+  }) =>
+      _send(
+        'POST',
+        path,
+        body: body ?? const {},
+        query: query,
+        auth: auth,
+        headers: idempotent
+            ? {
+                ...?headers,
+                'Idempotency-Key': _newIdempotencyKey(),
+              }
+            : headers,
+      );
+
+  Future<dynamic> patch(
+    String path, {
+    Map<String, dynamic>? body,
+    bool auth = true,
+  }) =>
+      _send('PATCH', path, body: body ?? const {}, auth: auth);
+
+  Future<dynamic> put(
+    String path, {
+    Map<String, dynamic>? body,
+    bool auth = true,
+  }) =>
+      _send('PUT', path, body: body ?? const {}, auth: auth);
+
+  Future<dynamic> delete(String path, {bool auth = true}) =>
+      _send('DELETE', path, auth: auth);
+
+  static String _newIdempotencyKey() {
+    final now = DateTime.now().microsecondsSinceEpoch;
+    final random = DateTime.now().hashCode.abs();
+    return 'm-$now-$random';
+  }
+}

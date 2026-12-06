@@ -1,103 +1,76 @@
 import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../utils/logger.dart';
 
+/// Persists the short-lived access token and rotating refresh token.
+/// The API refresh token is required for native clients; web clients use an
+/// HttpOnly cookie instead.
 class SecureStorageService {
-
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(encryptedSharedPreferences: true),
     iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
   );
 
-  static const _keyToken = 'auth_token';
-  static const _keyUserData = 'user_data';
+  static const _accessToken = 'sbms_access_token';
+  static const _refreshToken = 'sbms_refresh_token';
+  static const _deviceId = 'sbms_device_id';
+  static const _userData = 'sbms_user_data';
+  static const _appLock = 'sbms_app_lock';
 
-  static const String _keyRole = 'user_role';
-static const String _keyEmail = 'user_email';
-
-static Future<void> storeUserRole(String role) async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString(_keyRole, role);
-}
-
-static Future<void> storeUserEmail(String email) async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString(_keyEmail, email);
-}
-
-static Future<String?> getUserEmail() async {
-  final prefs = await SharedPreferences.getInstance();
-  return prefs.getString(_keyEmail);
-}
-
-static Future<String?> getUserRole() async {
-  final prefs = await SharedPreferences.getInstance();
-  return prefs.getString(_keyRole);
-}
-
-  static Future<void> saveToken(String token) async {
-    try {
-      await _storage.write(key: _keyToken, value: token);
-      AppLogger.d('Token saved');
-    } catch (e, s) {
-      AppLogger.e('Failed to save token', e, s);
-      rethrow;
+  static Future<void> saveTokens({
+    required String accessToken,
+    String? refreshToken,
+  }) async {
+    await _storage.write(key: _accessToken, value: accessToken);
+    if (refreshToken != null) {
+      await _storage.write(key: _refreshToken, value: refreshToken);
     }
   }
 
-  static Future<String?> getToken() async {
-    try {
-      return await _storage.read(key: _keyToken);
-    } catch (e, s) {
-      AppLogger.e('Failed to read token', e, s);
-      return null;
-    }
+  static Future<String?> getAccessToken() => _storage.read(key: _accessToken);
+
+  static Future<String?> getRefreshToken() => _storage.read(key: _refreshToken);
+
+  /// Stable device identifier. Generated once and reused across sessions.
+  static Future<String> getDeviceId() async {
+    final existing = await _storage.read(key: _deviceId);
+    if (existing != null && existing.isNotEmpty) return existing;
+    final random = Random.secure();
+    final id = List.generate(24, (_) => random.nextInt(16).toRadixString(16)).join();
+    await _storage.write(key: _deviceId, value: id);
+    return id;
   }
 
-  static Future<void> saveUserData(Map<String, dynamic> userData) async {
-    try {
-      await _storage.write(key: _keyUserData, value: jsonEncode(userData));
-      AppLogger.d('User data saved', jsonEncode(userData));
-    } catch (e, s) {
-      AppLogger.e('Failed to save user data', e, s);
-      rethrow;
-    }
-  }
+  static Future<void> saveUserData(Map<String, dynamic> data) =>
+      _storage.write(key: _userData, value: jsonEncode(data));
 
   static Future<Map<String, dynamic>?> getUserData() async {
+    final raw = await _storage.read(key: _userData);
+    if (raw == null) return null;
     try {
-      final data = await _storage.read(key: _keyUserData);
-      return data != null ? jsonDecode(data) : null;
-    } catch (e, s) {
-      AppLogger.e('Failed to read user data', e, s);
+      return jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
       return null;
     }
   }
 
-  // static Future<String?> getUserRole() async {
-  //   try {
-  //     final data = await getUserData();
-  //     final role = data?['role'];
-  //     AppLogger.d('getUserRole: $role, full data: $data');
-  //     return role;
-  //   } catch (e, s) {
-  //     AppLogger.e('Failed to get user role', e, s);
-  //     return null;
-  //   }
-  // }
-
-  static Future<String?> getUserId() async {
-    final data = await getUserData();
-    return data!['id'];
+  static Future<void> clearSession() async {
+    await _storage.delete(key: _accessToken);
+    await _storage.delete(key: _refreshToken);
+    await _storage.delete(key: _userData);
   }
 
-  static Future<void> clearAll() async {
-    try {
-      await _storage.deleteAll();
-      AppLogger.d('Storage cleared');
-    } catch (e, s) {
-      AppLogger.e('Failed to clear storage', e, s);
-    }
+  static Future<void> clearAll() => _storage.deleteAll();
+
+  static Future<bool> isAppLockEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_appLock) ?? false;
+  }
+
+  static Future<void> setAppLockEnabled(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_appLock, enabled);
   }
 }
