@@ -219,7 +219,7 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 18),
             const Center(
               child: Text(
-                'ServiceBook 2.1.0',
+                'ServiceBook 2.2.0',
                 style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             ),
