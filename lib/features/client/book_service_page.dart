@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
@@ -8,6 +9,7 @@ import '../../core/services/location_service.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
+import '../../widgets/sbms_map.dart';
 
 class BookServicePage extends StatefulWidget {
   final Map<String, dynamic> provider;
@@ -69,6 +71,8 @@ class _BookServicePageState extends State<BookServicePage> {
       if (minutes != null) {
         _time = TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
       }
+      _lat = double.tryParse(draft['lat']?.toString() ?? '');
+      _lng = double.tryParse(draft['lng']?.toString() ?? '');
     });
   }
 
@@ -79,6 +83,8 @@ class _BookServicePageState extends State<BookServicePage> {
       'note': _note.text,
       'date': _date.toIso8601String(),
       'time_minutes': _time.hour * 60 + _time.minute,
+      if (_lat != null) 'lat': _lat,
+      if (_lng != null) 'lng': _lng,
     });
   }
 
@@ -102,6 +108,13 @@ class _BookServicePageState extends State<BookServicePage> {
 
   bool get _needsLocation =>
       _mode == 'provider_comes' || _mode == 'home_visit';
+
+  LatLng? get _providerPoint {
+    final lat = double.tryParse(widget.provider['home_lat']?.toString() ?? '');
+    final lng = double.tryParse(widget.provider['home_lng']?.toString() ?? '');
+    if (lat == null || lng == null) return null;
+    return LatLng(lat, lng);
+  }
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
@@ -359,6 +372,28 @@ class _BookServicePageState extends State<BookServicePage> {
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
+            ),
+            const SizedBox(height: 10),
+            SbmsMap(
+              height: 220,
+              zoom: 14,
+              pick: _lat != null && _lng != null
+                  ? LatLng(_lat!, _lng!)
+                  : null,
+              center: _lat != null && _lng != null
+                  ? LatLng(_lat!, _lng!)
+                  : _providerPoint,
+              onPick: (point) => setState(() {
+                _lat = point.latitude;
+                _lng = point.longitude;
+              }),
+              emptyMessage:
+                  'Tap the map to pin where the service should happen.',
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Tap the map or use your location to pin the exact place.',
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
           ],
           const SizedBox(height: 16),
