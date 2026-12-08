@@ -205,7 +205,7 @@ class _SettingsPageState extends State<SettingsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('ServiceBook 2.1.0',
+                Text('ServiceBook 2.2.0',
                     style: TextStyle(fontWeight: FontWeight.w600)),
                 SizedBox(height: 6),
                 Text(
