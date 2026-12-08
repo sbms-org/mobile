@@ -8,7 +8,7 @@ class AppConfig {
     'SBMS_API_BASE_URL',
     defaultValue: String.fromEnvironment(
       'API_BASE_URL',
-      defaultValue: 'https://api.servicebook.bilsul.com/api/v1',
+      defaultValue: 'https://api-l6yn.onrender.com/api/v1',
     ),
   );
 
