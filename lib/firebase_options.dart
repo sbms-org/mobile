@@ -41,49 +41,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBhWkEuJ-e9W76mhtaOku5n1Dn274O8ZEs',
-    appId: '1:927960675698:android:efda7c0fac5f83a3aa59eb',
-    messagingSenderId: '927960675698',
-    projectId: 'servicebook-5c66e',
-    storageBucket: 'servicebook-5c66e.firebasestorage.app',
+    apiKey: 'AIzaSyB58GeFCPQqAvu-QVf9tUhBfp5e226GIqY',
+    appId: '1:724000150972:android:283153c63123060b37c7b9',
+    messagingSenderId: '724000150972',
+    projectId: 'servicebook-6160c',
+    storageBucket: 'servicebook-6160c.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyArUOcXQDmIq2Y1Mv1QZtV13QgdgTnuF8M',
-    appId: '1:927960675698:ios:996bc453f281ec1aaa59eb',
-    messagingSenderId: '927960675698',
-    projectId: 'servicebook-5c66e',
-    storageBucket: 'servicebook-5c66e.firebasestorage.app',
+    apiKey: 'AIzaSyAbkKHDxCRI-rx20lZVAb7vKJS08UCPq2w',
+    appId: '1:724000150972:ios:b461bc60c767265f37c7b9',
+    messagingSenderId: '724000150972',
+    projectId: 'servicebook-6160c',
+    storageBucket: 'servicebook-6160c.firebasestorage.app',
     iosBundleId: 'com.alyahsoftware.servicebook',
   );
-
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCYo91PYzEVYOUhJN3sYcGNfrtogQ9hg20',
-    appId: '1:927960675698:web:5c7a284c61f29e0eaa59eb',
-    messagingSenderId: '927960675698',
-    projectId: 'servicebook-5c66e',
-    authDomain: 'servicebook-5c66e.firebaseapp.com',
-    storageBucket: 'servicebook-5c66e.firebasestorage.app',
-    measurementId: 'G-29Z12NSRDP',
+    apiKey: 'AIzaSyBuk1gO3KubKXBM5LP-q53YhbPEVpG3ycA',
+    appId: '1:724000150972:web:bf5d06da7f38b12537c7b9',
+    messagingSenderId: '724000150972',
+    projectId: 'servicebook-6160c',
+    authDomain: 'servicebook-6160c.firebaseapp.com',
+    storageBucket: 'servicebook-6160c.firebasestorage.app',
+    measurementId: 'G-YQ23WPQ5SK',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyArUOcXQDmIq2Y1Mv1QZtV13QgdgTnuF8M',
-    appId: '1:927960675698:ios:996bc453f281ec1aaa59eb',
-    messagingSenderId: '927960675698',
-    projectId: 'servicebook-5c66e',
-    storageBucket: 'servicebook-5c66e.firebasestorage.app',
+    apiKey: 'AIzaSyAbkKHDxCRI-rx20lZVAb7vKJS08UCPq2w',
+    appId: '1:724000150972:ios:b461bc60c767265f37c7b9',
+    messagingSenderId: '724000150972',
+    projectId: 'servicebook-6160c',
+    storageBucket: 'servicebook-6160c.firebasestorage.app',
     iosBundleId: 'com.alyahsoftware.servicebook',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCYo91PYzEVYOUhJN3sYcGNfrtogQ9hg20',
-    appId: '1:927960675698:web:1dd46a5e0346c652aa59eb',
-    messagingSenderId: '927960675698',
-    projectId: 'servicebook-5c66e',
-    authDomain: 'servicebook-5c66e.firebaseapp.com',
-    storageBucket: 'servicebook-5c66e.firebasestorage.app',
-    measurementId: 'G-PDBVQJQ7GG',
+    apiKey: 'AIzaSyBuk1gO3KubKXBM5LP-q53YhbPEVpG3ycA',
+    appId: '1:724000150972:web:83c65a483eb0ecf537c7b9',
+    messagingSenderId: '724000150972',
+    projectId: 'servicebook-6160c',
+    authDomain: 'servicebook-6160c.firebaseapp.com',
+    storageBucket: 'servicebook-6160c.firebasestorage.app',
+    measurementId: 'G-FL8KEXQFWZ',
   );
-
 }
