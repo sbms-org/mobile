@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../core/api/sbms_api.dart';
 import '../../core/auth/auth_controller.dart';
@@ -7,6 +8,7 @@ import '../../core/services/location_service.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
+import '../../widgets/sbms_map.dart';
 import '../profile/notifications_page.dart';
 import 'provider_profile_page.dart';
 
@@ -245,6 +247,12 @@ class _DiscoverPageState extends State<DiscoverPage> {
     );
   }
 
+  List<SbmsMapMarker> _markers(List<Map<String, dynamic>> providers) =>
+      providers
+          .map(SbmsMapMarker.fromProvider)
+          .whereType<SbmsMapMarker>()
+          .toList();
+
   Widget _buildProviders() {
     final providers = _filteredProviders;
     if (providers.isEmpty) {
@@ -269,6 +277,21 @@ class _DiscoverPageState extends State<DiscoverPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (_markers(providers).isNotEmpty) ...[
+          SbmsMap(
+            markers: _markers(providers),
+            center: _lat != null && _lng != null ? LatLng(_lat!, _lng!) : null,
+            height: 240,
+            onMarkerTap: (marker) => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => ProviderProfilePage(
+                  providerId: marker.id,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
         SectionHeading(
           '${providers.length} verified provider${providers.length == 1 ? '' : 's'}',
         ),

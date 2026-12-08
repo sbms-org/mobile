@@ -35,6 +35,11 @@ class SbmsApi {
     return asList(data);
   }
 
+  /// Public MapTiler configuration (key, style and raster tile URLs).
+  static Future<Map<String, dynamic>> mapConfig() async {
+    return asMap(await _client.get('/config/maps', auth: false));
+  }
+
   static Future<List<Map<String, dynamic>>> searchProviders({
     String? categoryId,
     double? lat,
