@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "927960675698",
-    "project_id": "servicebook-5c66e",
-    "storage_bucket": "servicebook-5c66e.firebasestorage.app"
+    "project_number": "724000150972",
+    "project_id": "servicebook-6160c",
+    "storage_bucket": "servicebook-6160c.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:927960675698:android:efda7c0fac5f83a3aa59eb",
+        "mobilesdk_app_id": "1:724000150972:android:283153c63123060b37c7b9",
         "android_client_info": {
           "package_name": "com.alyahsoftware.servicebook"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBhWkEuJ-e9W76mhtaOku5n1Dn274O8ZEs"
+          "current_key": "AIzaSyB58GeFCPQqAvu-QVf9tUhBfp5e226GIqY"
         }
       ],
       "services": {
