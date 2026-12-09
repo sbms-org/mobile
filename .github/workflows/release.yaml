@@ -116,6 +116,9 @@ jobs:
       FLUTTER_VERSION: "3.41.0"
       FLUTTER_DEBUG_INFO_PATH: build/app/outputs/symbols
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      # Baked into the release APK. Override per release with a repository or
+      # environment variable when pointing at a staging API.
+      SBMS_API_BASE_URL: https://api-l6yn.onrender.com/api/v1
     steps:
     - name: Check matrix
       if: ${{ !(matrix.file == 'apk' && github.event.release.prerelease) || ((matrix.file == 'aab' || matrix.file == 'ipa') && !github.event.release.prerelease) }}
@@ -208,7 +211,7 @@ jobs:
     - name: Build an Android APK file
       if: matrix.file == 'apk'
       run: |
-        flutter build apk --obfuscate --split-debug-info=$FLUTTER_DEBUG_INFO_PATH --split-per-abi --build-name=${{ steps.parse-pubspec-version.outputs.app_version }} --build-number=${{ steps.parse-pubspec-version.outputs.build_number }}
+        flutter build apk --obfuscate --split-debug-info=$FLUTTER_DEBUG_INFO_PATH --split-per-abi --build-name=${{ steps.parse-pubspec-version.outputs.app_version }} --build-number=${{ steps.parse-pubspec-version.outputs.build_number }} --dart-define=SBMS_API_BASE_URL=$SBMS_API_BASE_URL
         mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../ServiceBook-armeabi-v7a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
         mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../ServiceBook-arm64-v8a-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
         mv build/app/outputs/flutter-apk/app-x86_64-release.apk ../ServiceBook-x86_64-v${{ steps.parse-pubspec-version.outputs.full_version }}.apk
