@@ -113,8 +113,11 @@ class _ProfilePageState extends State<ProfilePage> {
                             Flexible(
                               child: Text(
                                 verification,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 11,
+                                  height: 1.2,
                                   color: AppColors.textSecondary,
                                 ),
                               ),
@@ -191,9 +194,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     icon: Icons.settings_outlined,
                     label: 'Settings',
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const SettingsPage(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const SettingsPage()),
                     ),
                   ),
                   _MenuTile(
@@ -231,24 +232,34 @@ class _ProfilePageState extends State<ProfilePage> {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(22, 0, 22, 30),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Help and support',
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 10),
-            const Text(
-              'Open the Support tab to create an issue. Support agents reply inside the issue thread, and urgent safety concerns can be escalated from an active booking.',
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'For account or verification problems, include the relevant booking or provider name so the team can help faster.',
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-          ],
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(22, 0, 22, 26),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Help and support',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Open the Support tab to create an issue. Support agents reply inside the issue thread, and urgent safety concerns can be escalated from an active booking.',
+                style: TextStyle(fontSize: 14, height: 1.4),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'For account or verification problems, include the relevant booking or provider name so the team can help faster.',
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.4,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

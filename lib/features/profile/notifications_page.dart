@@ -53,124 +53,140 @@ class _NotificationsPageState extends State<NotificationsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        centerTitle: false,
+        title: const Text(
+          'Notifications',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600),
+        ),
         actions: [
           TextButton(
             onPressed: _items.isEmpty ? null : _readAll,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.background,
-              disabledForegroundColor:
-                  AppColors.background.withValues(alpha: 0.5),
+              disabledForegroundColor: AppColors.background.withValues(
+                alpha: 0.5,
+              ),
+              minimumSize: const Size(0, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity.compact,
+              textStyle: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             child: const Text('Mark all read'),
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: _loading
           ? const LoadingView()
           : _error != null
-              ? ErrorView(message: _error!, onRetry: _load)
-              : _items.isEmpty
-                  ? const EmptyState(
-                      icon: Icons.notifications_none_rounded,
-                      title: 'No notifications yet',
-                      message:
-                          'Booking updates, check-in reminders and support replies appear here.',
-                    )
-                  : RefreshIndicator(
-                      onRefresh: _load,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.all(20),
-                        itemCount: _items.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 10),
-                        itemBuilder: (context, index) {
-                          final item = _items[index];
-                          final read = item['read_at'] != null ||
-                              item['is_read'] == 1 ||
-                              item['is_read'] == true;
-                          return AppCard(
-                            onTap: () async {
-                              final id = item['id']?.toString();
-                              if (id == null) return;
-                              if (!read) {
-                                try {
-                                  await SbmsApi.markNotificationRead(id);
-                                } catch (_) {}
-                              }
-                              if (mounted) _load();
-                            },
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: 40,
-                                  width: 40,
-                                  decoration: BoxDecoration(
-                                    color: read
-                                        ? AppColors.background
-                                        : AppColors.secondary,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(
-                                    _iconFor(item['type']?.toString()),
-                                    size: 20,
-                                    color: AppColors.primary,
-                                  ),
+          ? ErrorView(message: _error!, onRetry: _load)
+          : _items.isEmpty
+          ? const EmptyState(
+              icon: Icons.notifications_none_rounded,
+              title: 'No notifications yet',
+              message:
+                  'Booking updates, check-in reminders and support replies appear here.',
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: ListView.separated(
+                padding: const EdgeInsets.all(20),
+                itemCount: _items.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  final item = _items[index];
+                  final read =
+                      item['read_at'] != null ||
+                      item['is_read'] == 1 ||
+                      item['is_read'] == true;
+                  return AppCard(
+                    onTap: () async {
+                      final id = item['id']?.toString();
+                      if (id == null) return;
+                      if (!read) {
+                        try {
+                          await SbmsApi.markNotificationRead(id);
+                        } catch (_) {}
+                      }
+                      if (mounted) _load();
+                    },
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            color: read
+                                ? AppColors.background
+                                : AppColors.secondary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            _iconFor(item['type']?.toString()),
+                            size: 20,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item['title']?.toString() ?? 'Notification',
+                                style: TextStyle(
+                                  fontWeight: read
+                                      ? FontWeight.w500
+                                      : FontWeight.w700,
                                 ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item['title']?.toString() ??
-                                            'Notification',
-                                        style: TextStyle(
-                                          fontWeight: read
-                                              ? FontWeight.w500
-                                              : FontWeight.w700,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        item['body']?.toString() ??
-                                            item['message']?.toString() ??
-                                            '',
-                                        style: const TextStyle(
-                                          fontSize: 13,
-                                          height: 1.4,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        relativeLabel(
-                                            item['created_at'] ?? item['sent_at']),
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                item['body']?.toString() ??
+                                    item['message']?.toString() ??
+                                    '',
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  height: 1.4,
+                                  color: AppColors.textSecondary,
                                 ),
-                                if (!read)
-                                  Container(
-                                    margin: const EdgeInsets.only(top: 5),
-                                    height: 8,
-                                    width: 8,
-                                    decoration: const BoxDecoration(
-                                      color: AppColors.primary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                              ],
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                relativeLabel(
+                                  item['created_at'] ?? item['sent_at'],
+                                ),
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (!read)
+                          Container(
+                            margin: const EdgeInsets.only(top: 5),
+                            height: 8,
+                            width: 8,
+                            decoration: const BoxDecoration(
+                              color: AppColors.primary,
+                              shape: BoxShape.circle,
                             ),
-                          );
-                        },
-                      ),
+                          ),
+                      ],
                     ),
+                  );
+                },
+              ),
+            ),
     );
   }
 
