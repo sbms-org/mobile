@@ -208,9 +208,6 @@ class _BookServicePageState extends State<BookServicePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Book service'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),

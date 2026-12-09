@@ -108,8 +108,6 @@ class _DiscoverPageState extends State<DiscoverPage> {
     final user = auth.user!;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
         elevation: 0,
         titleSpacing: 20,
         title: Column(
@@ -120,12 +118,15 @@ class _DiscoverPageState extends State<DiscoverPage> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
+                color: AppColors.background,
               ),
             ),
             const Text(
               'What service do you need today?',
-              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+              style: TextStyle(
+                fontSize: 12.5,
+                color: AppColors.background,
+              ),
             ),
           ],
         ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/auth/auth_api.dart';
-import '../../core/constants/app_colors.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
 import 'verify_otp_page.dart';
@@ -63,9 +62,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
         title: const Text('Forgot password'),
       ),
       body: SafeArea(

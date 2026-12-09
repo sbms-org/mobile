@@ -59,20 +59,12 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
           ? Scaffold(
               appBar: AppBar(
                 title: const Text('Provider'),
-                backgroundColor: AppColors.background,
-                foregroundColor: AppColors.textPrimary,
-                iconTheme: const IconThemeData(color: AppColors.textPrimary),
               ),
               body: const LoadingView(),
             )
           : _error != null
               ? Scaffold(
-                  appBar: AppBar(
-                    backgroundColor: AppColors.background,
-                    foregroundColor: AppColors.textPrimary,
-                    iconTheme:
-                        const IconThemeData(color: AppColors.textPrimary),
-                  ),
+                  appBar: AppBar(),
                   body: ErrorView(message: _error!, onRetry: _load),
                 )
               : _buildProfile(context),
@@ -98,8 +90,6 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
         SliverAppBar(
           pinned: true,
           expandedHeight: 190,
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
           flexibleSpace: FlexibleSpaceBar(
             background: Container(
               decoration: const BoxDecoration(gradient: AppColors.primaryGradient),

@@ -63,9 +63,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Edit profile'),
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        foregroundColor: const Color(0xFF1F2A3A),
-        iconTheme: const IconThemeData(color: Color(0xFF1F2A3A)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),

@@ -91,9 +91,9 @@ class _RegisterPageState extends State<RegisterPage> {
     final auth = AuthScope.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.background,
+        iconTheme: const IconThemeData(color: AppColors.background),
         title: const Text('Create account'),
       ),
       body: SafeArea(

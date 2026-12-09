@@ -53,8 +53,6 @@ class _WorkPostsPageState extends State<WorkPostsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
         title: const Text('Work posts'),
         actions: [
           IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
@@ -231,9 +229,6 @@ class _CreateWorkPostPageState extends State<CreateWorkPostPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('New work post'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),

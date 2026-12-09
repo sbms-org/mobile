@@ -43,8 +43,6 @@ class _ScanCodePageState extends State<ScanCodePage> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         title: const Text('Scan check-in code'),
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
             tooltip: 'Torch',

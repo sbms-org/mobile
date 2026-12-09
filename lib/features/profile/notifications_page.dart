@@ -54,12 +54,14 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notifications'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actions: [
           TextButton(
             onPressed: _items.isEmpty ? null : _readAll,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.background,
+              disabledForegroundColor:
+                  AppColors.background.withValues(alpha: 0.5),
+            ),
             child: const Text('Mark all read'),
           ),
         ],

@@ -306,9 +306,6 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Booking'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actions: [
           IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
         ],
