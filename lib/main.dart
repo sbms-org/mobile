@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:servicebook/core/services/secure_storage_service.dart';
 
 import 'core/auth/auth_controller.dart';
 import 'core/constants/app_colors.dart';
@@ -43,11 +44,18 @@ class _ServiceBookAppState extends State<ServiceBookApp> {
   }
 
   Future<void> _bootstrap() async {
+    try {
     await _settings.load();
     await _auth.restore();
     if (_auth.isSignedIn) {
       await NotificationService.initialise();
     }
+    } catch (e, st) {
+    debugPrint('Bootstrap failed: $e\n$st');
+    // Optionally force a clean session so the user can still reach LoginPage
+    await SecureStorageService.clearSession();
+    // make sure initialising becomes false
+  }
   }
 
   @override
