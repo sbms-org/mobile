@@ -30,7 +30,7 @@ class SbmsMapConfig {
       configured: data['configured'] == true,
       tilesUrl: data['tiles_url']?.toString(),
       attribution: data['attribution']?.toString() ??
-          '© MapTiler © OpenStreetMap contributors',
+          'Map',
     );
     _cached = config;
     return config;

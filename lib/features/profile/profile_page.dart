@@ -113,10 +113,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             Flexible(
                               child: Text(
                                 verification,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 8,
                                   height: 1.2,
                                   color: AppColors.textSecondary,
                                 ),
