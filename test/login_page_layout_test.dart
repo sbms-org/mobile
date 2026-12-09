@@ -75,6 +75,52 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Create account'), findsOneWidget);
     });
+
+    testWidgets('keeps focus when the keyboard inset changes', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      final controller = AuthController();
+      addTearDown(controller.dispose);
+
+      var viewInsets = EdgeInsets.zero;
+      late StateSetter setHarnessState;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: StatefulBuilder(
+            builder: (context, setState) {
+              setHarnessState = setState;
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(viewInsets: viewInsets),
+                child: AuthScope(
+                  controller: controller,
+                  child: const LoginPage(),
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(TextFormField).first);
+      await tester.pump();
+
+      final editable =
+          tester.widget<EditableText>(find.byType(EditableText).first);
+      final focusNode = editable.focusNode;
+      expect(focusNode.hasFocus, isTrue);
+
+      setHarnessState(() {
+        viewInsets = const EdgeInsets.only(bottom: 300);
+      });
+      await tester.pump();
+
+      expect(focusNode.hasFocus, isTrue);
+      expect(find.byType(EditableText), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('splash content is centred', (tester) async {
