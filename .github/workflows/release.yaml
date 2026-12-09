@@ -133,7 +133,7 @@ jobs:
         # Add other unrelated folders here if needed, e.g., rm -rf code/other_folder
     
     - name: Set up Java
-      uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00  # v4.7.1
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
       with:
         distribution: 'temurin'
         java-version: '21'
