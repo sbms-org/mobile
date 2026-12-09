@@ -58,139 +58,107 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final auth = AuthScope.of(context);
-    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    final keyboardOpen = keyboardInset > 0;
-
     return Scaffold(
-      // The form is laid out around the keyboard instead of scrolling.
-      resizeToAvoidBottomInset: false,
       body: SafeArea(
-        child: AnimatedPadding(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-          padding: EdgeInsets.only(bottom: keyboardInset),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final width = constraints.maxWidth;
-              final height = constraints.maxHeight;
-              final horizontalPadding = width < 360 ? 16.0 : 24.0;
-              final contentWidth =
-                  math.min(440.0, width - horizontalPadding * 2);
-              final isLandscape =
-                  !keyboardOpen && width >= 700 && width > height;
-              final compact = keyboardOpen || height < 720;
-              final showSignup = !keyboardOpen;
-              final showInfo = !keyboardOpen && !isLandscape && height >= 820;
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final horizontal = constraints.maxWidth < 360 ? 16.0 : 24.0;
+            final cardWidth =
+                math.min(440.0, constraints.maxWidth - horizontal * 2);
 
-              final form = _formCard(auth);
-              final signup = compact ? _signupInline() : _signupCard();
-              final info = _infoCard();
-              final viewportPadding = EdgeInsets.symmetric(
-                horizontal: horizontalPadding,
-                vertical: 16,
-              );
-
-              if (isLandscape) {
-                final brandWidth = math.min(
-                  360.0,
-                  (width - horizontalPadding * 2) * 0.45,
-                );
-                final formWidth = math.min(
-                  400.0,
-                  width -
-                      horizontalPadding * 2 -
-                      brandWidth -
-                      40,
-                );
-                return _Viewport(
-                  padding: viewportPadding,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: brandWidth,
-                        child: const AuthHeader(
-                          compact: true,
-                          title: 'Welcome back',
-                          subtitle:
-                              'Sign in to manage bookings, check-ins and support in one place.',
-                        ),
-                      ),
-                      const SizedBox(width: 40),
-                      SizedBox(
-                        width: formWidth,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            form,
-                            if (showSignup) ...[
-                              const SizedBox(height: 12),
-                              signup,
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }
-
-              return _Viewport(
-                padding: viewportPadding,
-                child: SizedBox(
-                  width: contentWidth,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (!keyboardOpen)
-                        AuthHeader(
-                          compact: compact,
-                          title: 'Welcome back',
-                          subtitle:
-                              'Sign in to manage bookings, check-ins and support in one place.',
-                        ),
-                      AuthErrorBanner(message: auth.error),
-                      form,
-                      if (showSignup) ...[
-                        SizedBox(height: compact ? 12 : 16),
-                        signup,
-                      ],
-                      if (showInfo) ...[
-                        const SizedBox(height: 16),
-                        info,
-                      ],
-                    ],
+            return SingleChildScrollView(
+              keyboardDismissBehavior:
+                  ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.fromLTRB(horizontal, 24, horizontal, 24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: math.max(0.0, constraints.maxHeight - 48),
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: cardWidth),
+                    child: _loginCard(auth),
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _formCard(AuthController auth) {
+  Widget _loginCard(AuthController auth) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 16, 14, 10),
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.cardBorder),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Row(
+            children: [
+              Container(
+                height: 44,
+                width: 44,
+                decoration: BoxDecoration(
+                  gradient: AppColors.primaryGradient,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.verified_user_outlined,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'ServiceBook',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    Text(
+                      'Verified service network',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.lock_outline,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text('Welcome back',
+              style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 4),
+          Text(
+            'Sign in to manage bookings, check-ins and support.',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 18),
+          AuthErrorBanner(message: auth.error),
           TextFormField(
             controller: _identifier,
             keyboardType: TextInputType.emailAddress,
@@ -238,124 +206,29 @@ class _LoginPageState extends State<LoginPage> {
               child: const Text('Forgot password?'),
             ),
           ),
+          const SizedBox(height: 2),
           PrimaryButton(
             label: 'Sign in',
+            icon: Icons.arrow_forward_rounded,
             loading: auth.busy,
             onPressed: _submit,
           ),
-          const SizedBox(height: 6),
-        ],
-      ),
-    );
-  }
-
-  Widget _signupCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Column(
-        children: [
-          Text(
-            'New to ServiceBook?',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Create a free client or provider account to get started.',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: _openRegister,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(46),
-                foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary, width: 1.2),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
+          const SizedBox(height: 16),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'New to ServiceBook?',
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
-              child: const Text('Create account'),
-            ),
+              TextButton(
+                onPressed: _openRegister,
+                child: const Text('Create account'),
+              ),
+            ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _signupInline() {
-    return SizedBox(
-      width: double.infinity,
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            'New to ServiceBook?',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          TextButton(
-            onPressed: _openRegister,
-            child: const Text('Create account'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _infoCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.secondary,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: const Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.shield_outlined, size: 20, color: AppColors.primary),
-          SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              'Administrator and support accounts are issued by the platform; client and provider accounts can self-register.',
-              style: TextStyle(fontSize: 12.5, height: 1.4),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Centres the content in the available space and scales it down only when a
-/// very short viewport (for example, a small phone with the keyboard open)
-/// cannot fit it at its natural size.
-class _Viewport extends StatelessWidget {
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-
-  const _Viewport({required this.padding, required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: padding,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.center,
-          child: child,
-        ),
       ),
     );
   }
