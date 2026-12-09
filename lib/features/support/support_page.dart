@@ -136,7 +136,7 @@ class _SupportPageState extends State<SupportPage> {
                               message: platform
                                   ? 'Issues raised by clients and providers appear here.'
                                   : 'Open an issue if something goes wrong with a booking.',
-                              actionLabel: canReport ? 'Create an issue' : null,
+                              actionLabel: canReport ? 'Create issue' : null,
                               onAction: canReport
                                   ? () async {
                                       await Navigator.of(context).push(
