@@ -142,32 +142,43 @@ class AuthErrorBanner extends StatelessWidget {
 class AuthHeader extends StatelessWidget {
   final String title;
   final String subtitle;
+  final bool compact;
   const AuthHeader({
     super.key,
     required this.title,
     required this.subtitle,
+    this.compact = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final logoSize = compact ? 46.0 : 58.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          height: 58,
-          width: 58,
+          height: logoSize,
+          width: logoSize,
           decoration: BoxDecoration(
             gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(compact ? 14 : 18),
           ),
-          child: const Icon(Icons.verified_user_outlined,
-              color: Colors.white, size: 30),
+          child: Icon(
+            Icons.verified_user_outlined,
+            color: Colors.white,
+            size: compact ? 26 : 30,
+          ),
         ),
-        const SizedBox(height: 22),
-        Text(title, style: Theme.of(context).textTheme.displayLarge),
+        SizedBox(height: compact ? 14 : 22),
+        Text(
+          title,
+          style: compact
+              ? Theme.of(context).textTheme.headlineMedium
+              : Theme.of(context).textTheme.displayLarge,
+        ),
         const SizedBox(height: 6),
         Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
-        const SizedBox(height: 26),
+        SizedBox(height: compact ? 16 : 26),
       ],
     );
   }
