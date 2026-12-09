@@ -94,7 +94,8 @@ class ApiClient {
       ..headers.addAll(await _headers(auth: auth, extra: headers));
     if (body != null) request.body = jsonEncode(body);
 
-    AppLogger.d('$method $uri');
+    final stopwatch = Stopwatch()..start();
+    AppLogger.apiRequest(method, uri);
     http.Response response;
     try {
       final streamed = await _client
@@ -102,12 +103,44 @@ class ApiClient {
           .timeout(Duration(seconds: AppConfig.requestTimeout));
       response = await http.Response.fromStream(streamed);
     } on TimeoutException {
-      throw ApiException('Request timed out. Check your connection.');
+      stopwatch.stop();
+      final error = ApiException('Request timed out. Check your connection.');
+      AppLogger.apiFailure(
+        method: method,
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
     } on SocketException {
-      throw ApiException('No internet connection.');
+      stopwatch.stop();
+      final error = ApiException('No internet connection.');
+      AppLogger.apiFailure(
+        method: method,
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
     } on http.ClientException {
-      throw ApiException('Unable to reach the API.');
+      stopwatch.stop();
+      final error = ApiException('Unable to reach the API.');
+      AppLogger.apiFailure(
+        method: method,
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
     }
+    stopwatch.stop();
+    AppLogger.apiResponse(
+      method: method,
+      uri: uri,
+      statusCode: response.statusCode,
+      elapsed: stopwatch.elapsed,
+      body: response.body,
+    );
 
     if (response.statusCode == 401 && auth && retry && !_skipsRefresh(path)) {
       final refreshed = await _refresh();
@@ -169,14 +202,13 @@ class ApiClient {
     final refreshToken = await SecureStorageService.getRefreshToken();
     if (refreshToken == null || refreshToken.isEmpty) return null;
     try {
-      final response = await _client
-          .post(
-            _uri('/auth/refresh'),
-            headers: await _headers(auth: false),
-            body: jsonEncode({'refresh_token': refreshToken}),
-          )
-          .timeout(Duration(seconds: AppConfig.requestTimeout));
-      final data = _decode(response);
+      final data = await _send(
+        'POST',
+        '/auth/refresh',
+        body: {'refresh_token': refreshToken},
+        auth: false,
+        retry: false,
+      );
       if (data is Map<String, dynamic> && data['access_token'] != null) {
         await SecureStorageService.saveTokens(
           accessToken: data['access_token'].toString(),
