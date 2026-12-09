@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/sbms.dart';
+import '../../core/services/app_info.dart';
 import '../../widgets/common.dart';
 import 'edit_profile_page.dart';
 import 'notifications_page.dart';
@@ -214,10 +215,13 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
             const SizedBox(height: 18),
-            const Center(
+            Center(
               child: Text(
-                'ServiceBook 2.2.0',
-                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                AppInfo.displayName,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ],

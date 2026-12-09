@@ -19,6 +19,4 @@ class AppConfig {
     'SBMS_CLIENT_PLATFORM',
     defaultValue: 'android',
   );
-
-  static const String appVersion = '2.2.0';
 }
