@@ -24,10 +24,7 @@ Future<void> _pumpLogin(
             textScaler: TextScaler.linear(textScale),
             viewInsets: viewInsets,
           ),
-          child: AuthScope(
-            controller: controller,
-            child: const LoginPage(),
-          ),
+          child: AuthScope(controller: controller, child: const LoginPage()),
         ),
       ),
     ),
@@ -76,6 +73,19 @@ void main() {
       expect(find.text('Create account'), findsOneWidget);
     });
 
+    testWidgets('sign in validates an empty form instead of throwing', (
+      tester,
+    ) async {
+      await _pumpLogin(tester, size: const Size(360, 640), textScale: 1.0);
+
+      await tester.tap(find.text('Sign in'));
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Enter your phone or email'), findsOneWidget);
+      expect(find.text('Enter your password'), findsOneWidget);
+    });
+
     testWidgets('keeps focus when the keyboard inset changes', (tester) async {
       await tester.binding.setSurfaceSize(const Size(360, 640));
       addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -107,8 +117,9 @@ void main() {
       await tester.tap(find.byType(TextFormField).first);
       await tester.pump();
 
-      final editable =
-          tester.widget<EditableText>(find.byType(EditableText).first);
+      final editable = tester.widget<EditableText>(
+        find.byType(EditableText).first,
+      );
       final focusNode = editable.focusNode;
       expect(focusNode.hasFocus, isTrue);
 
