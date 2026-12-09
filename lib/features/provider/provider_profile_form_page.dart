@@ -115,9 +115,6 @@ class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_existing ? 'Edit provider profile' : 'Provider profile'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
       ),
       body: _loading
           ? const LoadingView()

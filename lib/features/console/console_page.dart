@@ -53,14 +53,13 @@ class _ConsolePageState extends State<ConsolePage> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: AppColors.background,
-          foregroundColor: AppColors.textPrimary,
           title: Text(user.isAdministrator ? 'Admin console' : 'Support console'),
           bottom: TabBar(
             isScrollable: true,
-            labelColor: AppColors.primary,
-            unselectedLabelColor: AppColors.textSecondary,
-            indicatorColor: AppColors.primary,
+            labelColor: AppColors.background,
+            unselectedLabelColor: AppColors.background.withValues(alpha: 0.7),
+            indicatorColor: AppColors.background,
+            dividerColor: Colors.transparent,
             tabs: [for (final tab in tabs) Tab(text: tab.label)],
           ),
         ),

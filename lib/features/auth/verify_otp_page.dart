@@ -90,9 +90,6 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     final isReset = widget.mode == OtpMode.reset;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
         title: Text(isReset ? 'Reset password' : 'Verify your account'),
       ),
       body: SafeArea(

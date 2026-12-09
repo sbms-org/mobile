@@ -94,9 +94,6 @@ class _AddServicePageState extends State<AddServicePage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add service'),
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
-        iconTheme: const IconThemeData(color: AppColors.textPrimary),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),

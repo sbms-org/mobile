@@ -65,8 +65,6 @@ class _SupportPageState extends State<SupportPage> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
         title: Text(platform ? 'Issue queue' : 'Support'),
         actions: [
           IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),

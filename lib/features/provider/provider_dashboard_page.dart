@@ -90,8 +90,6 @@ class _ProviderDashboardPageState extends State<ProviderDashboardPage> {
     final user = auth.user!;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -104,7 +102,10 @@ class _ProviderDashboardPageState extends State<ProviderDashboardPage> {
             ),
             const Text(
               'Provider workspace',
-              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.background,
+              ),
             ),
           ],
         ),
