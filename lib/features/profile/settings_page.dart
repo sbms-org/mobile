@@ -4,6 +4,7 @@ import '../../core/api/api_client.dart';
 import '../../core/api/sbms_api.dart';
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/app_info.dart';
 import '../../core/services/app_settings.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
@@ -113,9 +114,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final settings = AppSettingsScope.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings'),
-      ),
+      appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
@@ -134,7 +133,10 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.translate, color: AppColors.primary),
+                  leading: const Icon(
+                    Icons.translate,
+                    color: AppColors.primary,
+                  ),
                   title: const Text('አማርኛ (Amharic)'),
                   trailing: settings.locale.languageCode == 'am'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
@@ -154,63 +156,72 @@ class _SettingsPageState extends State<SettingsPage> {
                     child: Center(child: CircularProgressIndicator()),
                   )
                 : _error != null
-                    ? Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          children: [
-                            Text(_error!,
-                                style: const TextStyle(color: AppColors.error)),
-                            TextButton(
-                              onPressed: _load,
-                              child: const Text('Try again'),
-                            ),
-                          ],
+                ? Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(
+                          _error!,
+                          style: const TextStyle(color: AppColors.error),
                         ),
-                      )
-                    : Column(
-                        children: [
-                          for (final entry in _fields.entries) ...[
-                            SwitchListTile(
-                              value: _prefs[entry.key] ?? false,
-                              onChanged: _saving
-                                  ? null
-                                  : (value) => _toggle(entry.key, value),
-                              title: Text(entry.value),
-                              activeThumbColor: AppColors.primary,
-                            ),
-                            if (entry.key != _fields.keys.last)
-                              const Divider(height: 1, indent: 16, endIndent: 16),
-                          ],
-                        ],
-                      ),
+                        TextButton(
+                          onPressed: _load,
+                          child: const Text('Try again'),
+                        ),
+                      ],
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final entry in _fields.entries) ...[
+                        SwitchListTile(
+                          value: _prefs[entry.key] ?? false,
+                          onChanged: _saving
+                              ? null
+                              : (value) => _toggle(entry.key, value),
+                          title: Text(entry.value),
+                          activeThumbColor: AppColors.primary,
+                        ),
+                        if (entry.key != _fields.keys.last)
+                          const Divider(height: 1, indent: 16, endIndent: 16),
+                      ],
+                    ],
+                  ),
           ),
           const SizedBox(height: 16),
           const SectionHeading('Security'),
           AppCard(
             padding: EdgeInsets.zero,
             child: ListTile(
-              leading: const Icon(Icons.phonelink_erase_outlined,
-                  color: AppColors.primary),
+              leading: const Icon(
+                Icons.phonelink_erase_outlined,
+                color: AppColors.primary,
+              ),
               title: const Text('Sign out all devices'),
-              subtitle: const Text('Revoke every active session for this account'),
+              subtitle: const Text(
+                'Revoke every active session for this account',
+              ),
               onTap: _signOutEverywhere,
             ),
           ),
           const SizedBox(height: 16),
           const SectionHeading('About'),
-          const AppCard(
+          AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('ServiceBook 2.2.0',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
-                SizedBox(height: 6),
                 Text(
+                  AppInfo.displayName,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                const Text(
                   'Verified service providers network. Bookings, check-ins and support are handled by the ServiceBook API.',
                   style: TextStyle(
-                      fontSize: 13,
-                      height: 1.5,
-                      color: AppColors.textSecondary),
+                    fontSize: 13,
+                    height: 1.5,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),

@@ -5,6 +5,7 @@ import 'package:servicebook/core/services/secure_storage_service.dart';
 
 import 'core/auth/auth_controller.dart';
 import 'core/constants/app_colors.dart';
+import 'core/services/app_info.dart';
 import 'core/services/app_settings.dart';
 import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
@@ -16,6 +17,7 @@ import 'widgets/common.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AppInfo.load();
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -45,17 +47,17 @@ class _ServiceBookAppState extends State<ServiceBookApp> {
 
   Future<void> _bootstrap() async {
     try {
-    await _settings.load();
-    await _auth.restore();
-    if (_auth.isSignedIn) {
-      await NotificationService.initialise();
-    }
+      await _settings.load();
+      await _auth.restore();
+      if (_auth.isSignedIn) {
+        await NotificationService.initialise();
+      }
     } catch (e, st) {
-    debugPrint('Bootstrap failed: $e\n$st');
-    // Optionally force a clean session so the user can still reach LoginPage
-    await SecureStorageService.clearSession();
-    // make sure initialising becomes false
-  }
+      debugPrint('Bootstrap failed: $e\n$st');
+      // Optionally force a clean session so the user can still reach LoginPage
+      await SecureStorageService.clearSession();
+      // make sure initialising becomes false
+    }
   }
 
   @override

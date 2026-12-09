@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../api/sbms_api.dart';
-import '../config/app_config.dart';
 import '../utils/logger.dart';
+import 'app_info.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -59,7 +59,7 @@ class NotificationService {
       await SbmsApi.registerDevice(
         pushToken: token,
         platform: Platform.isIOS ? 'ios' : 'android',
-        appVersion: AppConfig.appVersion,
+        appVersion: AppInfo.version.isEmpty ? null : AppInfo.version,
       );
     } catch (error) {
       AppLogger.w('Device registration failed: $error');
