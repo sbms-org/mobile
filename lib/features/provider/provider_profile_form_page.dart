@@ -10,7 +10,8 @@ class ProviderProfileFormPage extends StatefulWidget {
   const ProviderProfileFormPage({super.key});
 
   @override
-  State<ProviderProfileFormPage> createState() => _ProviderProfileFormPageState();
+  State<ProviderProfileFormPage> createState() =>
+      _ProviderProfileFormPageState();
 }
 
 class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
@@ -42,12 +43,14 @@ class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
           _name.text = profile['display_name']?.toString() ?? '';
           _bio.text = profile['bio']?.toString() ?? '';
           _years.text = profile['years_experience']?.toString() ?? '0';
-          final radius =
-              int.tryParse(profile['service_radius_m']?.toString() ?? '5000');
+          final radius = int.tryParse(
+            profile['service_radius_m']?.toString() ?? '5000',
+          );
           _radiusKm.text = radius == null ? '5' : (radius / 1000).toString();
-          _available = profile['is_available'] == 1 ||
-              profile['is_available'] == true;
-          _accepting = profile['accepting_bookings'] == 1 ||
+          _available =
+              profile['is_available'] == 1 || profile['is_available'] == true;
+          _accepting =
+              profile['accepting_bookings'] == 1 ||
               profile['accepting_bookings'] == true;
           _lat = double.tryParse(profile['home_lat']?.toString() ?? '');
           _lng = double.tryParse(profile['home_lng']?.toString() ?? '');
@@ -93,8 +96,8 @@ class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
         'display_name': _name.text.trim(),
         'bio': _bio.text.trim(),
         'years_experience': int.tryParse(_years.text) ?? 0,
-        'service_radius_m':
-            ((double.tryParse(_radiusKm.text) ?? 5) * 1000).round(),
+        'service_radius_m': ((double.tryParse(_radiusKm.text) ?? 5) * 1000)
+            .round(),
         if (_lat != null) 'home_lat': _lat,
         if (_lng != null) 'home_lng': _lng,
         if (_existing) 'is_available': _available,
@@ -108,6 +111,47 @@ class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Widget _numberField({
+    required String label,
+    required TextEditingController controller,
+    required IconData icon,
+    bool decimal = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        TextField(
+          controller: controller,
+          keyboardType: decimal
+              ? const TextInputType.numberWithOptions(decimal: true)
+              : TextInputType.number,
+          style: const TextStyle(fontSize: 15),
+          decoration: InputDecoration(
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 14,
+            ),
+            prefixIcon: Icon(icon, size: 18),
+            prefixIconConstraints: const BoxConstraints(
+              minWidth: 38,
+              minHeight: 38,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -141,28 +185,22 @@ class _ProviderProfileFormPageState extends State<ProviderProfileFormPage> {
                   ),
                 ),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: TextField(
+                      child: _numberField(
+                        label: 'Years of experience',
                         controller: _years,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'Years of experience',
-                          prefixIcon: Icon(Icons.timeline),
-                        ),
+                        icon: Icons.timeline,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: TextField(
+                      child: _numberField(
+                        label: 'Service radius (km)',
                         controller: _radiusKm,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Service radius (km)',
-                          prefixIcon: Icon(Icons.social_distance),
-                        ),
+                        icon: Icons.social_distance,
+                        decimal: true,
                       ),
                     ),
                   ],
