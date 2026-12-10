@@ -1,8 +1,10 @@
-gradle-wrapper.jar
+# The Gradle wrapper is committed so CI builds and fresh clones can run
+# ./gradlew without requiring a system Gradle installation.
+# gradle-wrapper.jar
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
+# /gradlew
+# /gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/
