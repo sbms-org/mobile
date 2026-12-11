@@ -8,6 +8,7 @@ import '../../core/services/location_service.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
+import '../provider/work_posts_page.dart';
 import '../support/create_issue_page.dart';
 import 'scan_code_page.dart';
 
@@ -23,14 +24,24 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   Map<String, dynamic>? _booking;
   List<String> _actions = const [];
   List<Map<String, dynamic>> _timeline = const [];
+  List<Map<String, dynamic>> _reviews = const [];
   bool _loading = true;
   bool _acting = false;
+  bool _reviewing = false;
+  int _rating = 0;
+  final TextEditingController _reviewComment = TextEditingController();
   String? _error;
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _reviewComment.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -43,6 +54,7 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
         SbmsApi.booking(widget.bookingId),
         SbmsApi.bookingActions(widget.bookingId),
         SbmsApi.bookingTimeline(widget.bookingId),
+        SbmsApi.bookingReviews(widget.bookingId),
       ]);
       if (!mounted) return;
       setState(() {
@@ -53,12 +65,59 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
             .toSet()
             .toList();
         _timeline = results[2] as List<Map<String, dynamic>>;
+        _reviews = results[3] as List<Map<String, dynamic>>;
       });
     } catch (error) {
       if (mounted) setState(() => _error = describeError(error));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  Future<void> _submitReview() async {
+    if (_rating < 1) {
+      showAppSnack(context, 'Choose a star rating first', error: true);
+      return;
+    }
+    setState(() => _reviewing = true);
+    try {
+      await SbmsApi.createBookingReview(
+        widget.bookingId,
+        rating: _rating,
+        comment: _reviewComment.text.trim(),
+      );
+      if (!mounted) return;
+      _reviewComment.clear();
+      setState(() => _rating = 0);
+      showAppSnack(context, 'Review submitted');
+      await _load();
+    } catch (error) {
+      if (mounted) showActionError(context, error);
+    } finally {
+      if (mounted) setState(() => _reviewing = false);
+    }
+  }
+
+  Future<void> _createWorkPost() async {
+    final booking = _booking;
+    if (booking == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => WorkPostEditorPage(
+          bookingId: booking['id']?.toString(),
+          booking: booking,
+        ),
+      ),
+    );
+  }
+
+  bool _reviewWindowClosed(Map<String, dynamic> booking) {
+    final raw = booking['completed_at'] ??
+        booking['settled_at'] ??
+        booking['ends_at'];
+    final finished = DateTime.tryParse(raw?.toString() ?? '');
+    if (finished == null) return false;
+    return DateTime.now().isAfter(finished.add(const Duration(days: 14)));
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -383,6 +442,35 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
             ),
           ),
         ],
+        if (['completed', 'settled'].contains(status)) ...[
+          const SizedBox(height: 20),
+          const SectionHeading('Rating & review'),
+          _ReviewSection(
+            reviews: _reviews,
+            viewerId: user.id,
+            viewerIsClient: clientSide,
+            windowClosed: _reviewWindowClosed(booking),
+            rating: _rating,
+            commentController: _reviewComment,
+            submitting: _reviewing,
+            onRate: (value) => setState(() => _rating = value),
+            onSubmit: _submitReview,
+          ),
+          if (providerSide) ...[
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _acting ? null : _createWorkPost,
+              icon: const Icon(Icons.add_photo_alternate_outlined),
+              label: const Text('Create work post from this job'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ],
+        ],
         if (_canCheckIn(providerSide, clientSide, status)) ...[
           const SizedBox(height: 16),
           const SectionHeading('Check-in'),
@@ -582,6 +670,193 @@ class BookingStatusHelper {
         'arrived',
         'in_progress',
       ].contains(status);
+}
+
+class _ReviewSection extends StatelessWidget {
+  final List<Map<String, dynamic>> reviews;
+  final String viewerId;
+  final bool viewerIsClient;
+  final bool windowClosed;
+  final int rating;
+  final TextEditingController commentController;
+  final bool submitting;
+  final ValueChanged<int> onRate;
+  final VoidCallback onSubmit;
+
+  const _ReviewSection({
+    required this.reviews,
+    required this.viewerId,
+    required this.viewerIsClient,
+    required this.windowClosed,
+    required this.rating,
+    required this.commentController,
+    required this.submitting,
+    required this.onRate,
+    required this.onSubmit,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final mine = reviews
+        .where((review) => review['reviewer_id']?.toString() == viewerId)
+        .toList();
+    final others = reviews
+        .where((review) => review['reviewer_id']?.toString() != viewerId)
+        .toList();
+
+    return Column(
+      children: [
+        if (mine.isEmpty)
+          windowClosed
+              ? const AppCard(
+                  child: Text(
+                    'The 14-day review window for this booking has closed.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                )
+              : AppCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        viewerIsClient ? 'How was the work?' : 'How was the client?',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14.5,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        viewerIsClient
+                            ? 'Rate the provider and share what the experience was like.'
+                            : 'Rate the client and share how the job went.',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textSecondary,
+                          height: 1.4,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          for (var index = 1; index <= 5; index++)
+                            IconButton(
+                              onPressed: submitting
+                                  ? null
+                                  : () => onRate(index),
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints.tightFor(
+                                width: 40,
+                                height: 40,
+                              ),
+                              tooltip: '$index star${index == 1 ? '' : 's'}',
+                              icon: Icon(
+                                index <= rating
+                                    ? Icons.star_rounded
+                                    : Icons.star_border_rounded,
+                                size: 30,
+                                color: index <= rating
+                                    ? const Color(0xFFF5A623)
+                                    : AppColors.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: commentController,
+                        maxLines: 3,
+                        maxLength: 1000,
+                        textCapitalization: TextCapitalization.sentences,
+                        decoration: const InputDecoration(
+                          hintText: 'Add a comment (optional)',
+                          alignLabelWithHint: true,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      PrimaryButton(
+                        label: 'Submit review',
+                        loading: submitting,
+                        onPressed: rating == 0 ? null : onSubmit,
+                      ),
+                    ],
+                  ),
+                ),
+        for (final review in [...mine, ...others]) ...[
+          const SizedBox(height: 10),
+          _ReviewCard(
+            review: review,
+            mine: review['reviewer_id']?.toString() == viewerId,
+            viewerIsClient: viewerIsClient,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  final Map<String, dynamic> review;
+  final bool mine;
+  final bool viewerIsClient;
+
+  const _ReviewCard({
+    required this.review,
+    required this.mine,
+    required this.viewerIsClient,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final comment = review['comment']?.toString() ?? '';
+    final label = mine
+        ? 'Your review'
+        : viewerIsClient
+            ? 'Provider review'
+            : 'Client review';
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ),
+              StarRow(
+                rating: int.tryParse(review['rating']?.toString() ?? '') ?? 0,
+                size: 18,
+              ),
+            ],
+          ),
+          if (comment.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              comment,
+              style: const TextStyle(fontSize: 13.5, height: 1.45),
+            ),
+          ],
+          const SizedBox(height: 6),
+          Text(
+            dateTimeLabel(review['created_at']),
+            style: const TextStyle(
+              fontSize: 11.5,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _TimelineRow extends StatelessWidget {
