@@ -116,33 +116,16 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   }
 
   Future<void> _createOffer() async {
-    final controller = TextEditingController();
     final amount = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Make an offer'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: 'Amount',
-            suffixText: _booking?['currency']?.toString() ?? 'ETB',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Send offer'),
-          ),
-        ],
+      builder: (context) => TextPromptDialog(
+        title: 'Make an offer',
+        label: 'Amount',
+        suffix: _booking?['currency']?.toString() ?? 'ETB',
+        confirmLabel: 'Send offer',
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
       ),
     );
-    controller.dispose();
     if (amount == null || amount.isEmpty) return;
     final minor = ((double.tryParse(amount) ?? 0) * 100).round();
     if (minor <= 0) {
@@ -187,47 +170,29 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   }
 
   Future<void> _enterCode(String type) async {
-    final controller = TextEditingController();
     final code = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(type == 'arrive' ? 'Arrival check-in' : 'Completion check-in'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 24, letterSpacing: 8),
-              decoration: const InputDecoration(counterText: '', hintText: '6-digit code'),
-            ),
-            TextButton.icon(
-              onPressed: () async {
-                final scanned = await Navigator.of(context).push<String>(
-                  MaterialPageRoute(builder: (_) => const ScanCodePage()),
-                );
-                if (scanned != null) controller.text = scanned;
-              },
-              icon: const Icon(Icons.qr_code_scanner),
-              label: const Text('Scan QR instead'),
-            ),
-          ],
+      builder: (context) => TextPromptDialog(
+        title:
+            type == 'arrive' ? 'Arrival check-in' : 'Completion check-in',
+        hint: '6-digit code',
+        keyboardType: TextInputType.number,
+        maxLength: 6,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 24, letterSpacing: 8),
+        autofocus: false,
+        extraActionBuilder: (context, controller) => TextButton.icon(
+          onPressed: () async {
+            final scanned = await Navigator.of(context).push<String>(
+              MaterialPageRoute(builder: (_) => const ScanCodePage()),
+            );
+            if (scanned != null) controller.text = scanned;
+          },
+          icon: const Icon(Icons.qr_code_scanner),
+          label: const Text('Scan QR instead'),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Confirm'),
-          ),
-        ],
       ),
     );
-    controller.dispose();
     if (code == null || code.isEmpty) return;
     final location = await LocationService.current(highAccuracy: false);
     await _run(() => SbmsApi.checkIn(
@@ -273,32 +238,15 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
     }
   }
 
-  Future<String?> _textDialog(String title, {String? hint}) async {
-    final controller = TextEditingController();
-    final result = await showDialog<String>(
+  Future<String?> _textDialog(String title, {String? hint}) {
+    return showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLines: 2,
-          decoration: InputDecoration(hintText: hint),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Confirm'),
-          ),
-        ],
+      builder: (context) => TextPromptDialog(
+        title: title,
+        hint: hint,
+        maxLines: 2,
       ),
     );
-    controller.dispose();
-    return result;
   }
 
   @override
@@ -724,10 +672,18 @@ class _CodeDialog extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: QrImageView(
-              data: code,
-              size: 190,
-              backgroundColor: Colors.white,
+            // QrImageView uses a LayoutBuilder internally, which cannot answer
+            // the IntrinsicWidth query made by AlertDialog. Paint the QR code
+            // directly so the dialog can lay out.
+            child: SizedBox(
+              width: 190,
+              height: 190,
+              child: CustomPaint(
+                painter: QrPainter(
+                  data: code,
+                  version: QrVersions.auto,
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 16),
