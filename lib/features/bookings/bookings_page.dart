@@ -6,6 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
+import '../consent/consent_requests_page.dart';
 import 'booking_detail_page.dart';
 
 class BookingsPage extends StatefulWidget {
@@ -80,6 +81,16 @@ class _BookingsPageState extends State<BookingsPage> {
       appBar: AppBar(
         title: const Text('Bookings'),
         actions: [
+          if (AuthScope.of(context).user?.role == 'client')
+            IconButton(
+              tooltip: 'Consent requests',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ConsentRequestsPage(),
+                ),
+              ),
+              icon: const Icon(Icons.privacy_tip_outlined),
+            ),
           IconButton(
             onPressed: _load,
             icon: const Icon(Icons.refresh),
