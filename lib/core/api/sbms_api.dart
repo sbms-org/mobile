@@ -234,6 +234,35 @@ class SbmsApi {
   }
 
   // -------------------------------------------------------------------------
+  // Consent
+  // -------------------------------------------------------------------------
+
+  /// Pending and past consent decisions for work posts that use the viewer's
+  /// completed bookings.
+  static Future<List<Map<String, dynamic>>> myConsents({String? status}) async {
+    final data = await _client.get('/me/consents', query: {
+      if (status != null && status.isNotEmpty) 'status': status,
+    });
+    return asList(data);
+  }
+
+  /// A consent with the work-post media the client is approving.
+  static Future<Map<String, dynamic>> consent(String id) async {
+    return asMap(await _client.get('/consents/$id'));
+  }
+
+  static Future<void> decideConsent(String id, String decision) async {
+    await _client.post(
+      '/consents/$id/decide',
+      body: {'decision': decision},
+    );
+  }
+
+  static Future<void> withdrawConsent(String id) async {
+    await _client.post('/consents/$id/withdraw', body: const {});
+  }
+
+  // -------------------------------------------------------------------------
   // Work posts
   // -------------------------------------------------------------------------
 

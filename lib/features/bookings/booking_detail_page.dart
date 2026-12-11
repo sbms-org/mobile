@@ -101,10 +101,25 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   Future<void> _createWorkPost() async {
     final booking = _booking;
     if (booking == null) return;
+    final bookingId = booking['id']?.toString();
+    Map<String, dynamic>? existing;
+    try {
+      final posts = await SbmsApi.myWorkPosts();
+      for (final post in posts) {
+        if (post['booking_id']?.toString() == bookingId) {
+          existing = post;
+          break;
+        }
+      }
+    } catch (_) {
+      // Opening the editor still works; the API reports a duplicate on save.
+    }
+    if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => WorkPostEditorPage(
-          bookingId: booking['id']?.toString(),
+          post: existing,
+          bookingId: existing == null ? bookingId : null,
           booking: booking,
         ),
       ),
