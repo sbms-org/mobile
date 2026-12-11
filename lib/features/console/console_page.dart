@@ -371,33 +371,15 @@ class _VerificationsTabState extends State<_VerificationsTab> {
   }
 
   Future<void> _reject(String id) async {
-    final controller = TextEditingController();
     final reason = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Reject verification'),
-        content: TextField(
-          controller: controller,
-          maxLines: 3,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Reason',
-            alignLabelWithHint: true,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Reject'),
-          ),
-        ],
+      builder: (context) => const TextPromptDialog(
+        title: 'Reject verification',
+        label: 'Reason',
+        confirmLabel: 'Reject',
+        maxLines: 3,
       ),
     );
-    controller.dispose();
     if (reason == null) return;
     try {
       await SbmsApi.decideVerification(

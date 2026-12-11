@@ -461,6 +461,175 @@ void showAppSnack(BuildContext context, String message, {bool error = false}) {
   );
 }
 
+/// A text-input dialog that owns its [TextEditingController].
+///
+/// A caller must not create the controller and dispose it as soon as
+/// `showDialog` returns. The dialog route is still running its exit animation
+/// and rebuilds the [TextField], which then fails with
+/// "A TextEditingController was used after being disposed" and cascades into
+/// layout/assertion errors. Owning the controller here disposes it only once
+/// the dialog is really gone.
+class TextPromptDialog extends StatefulWidget {
+  final String title;
+  final String? hint;
+  final String? label;
+  final String? suffix;
+  final String confirmLabel;
+  final int maxLines;
+  final int? maxLength;
+  final TextInputType? keyboardType;
+  final TextAlign textAlign;
+  final TextStyle? style;
+  final bool autofocus;
+  final Widget Function(BuildContext context, TextEditingController controller)?
+      extraActionBuilder;
+
+  const TextPromptDialog({
+    super.key,
+    required this.title,
+    this.hint,
+    this.label,
+    this.suffix,
+    this.confirmLabel = 'Confirm',
+    this.maxLines = 1,
+    this.maxLength,
+    this.keyboardType,
+    this.textAlign = TextAlign.start,
+    this.style,
+    this.autofocus = true,
+    this.extraActionBuilder,
+  });
+
+  @override
+  State<TextPromptDialog> createState() => _TextPromptDialogState();
+}
+
+class _TextPromptDialogState extends State<TextPromptDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final field = TextField(
+      controller: _controller,
+      autofocus: widget.autofocus,
+      keyboardType: widget.keyboardType,
+      maxLength: widget.maxLength,
+      maxLines: widget.maxLines,
+      textAlign: widget.textAlign,
+      style: widget.style,
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        labelText: widget.label,
+        suffixText: widget.suffix,
+        alignLabelWithHint: widget.maxLines > 1,
+        counterText: widget.maxLength == null ? null : '',
+      ),
+    );
+    final extra = widget.extraActionBuilder;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: extra == null
+          ? field
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [field, extra(context, _controller)],
+            ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: Text(widget.confirmLabel),
+        ),
+      ],
+    );
+  }
+}
+
+/// A horizontal, read-only strip of work-post media.
+///
+/// Images render from their absolute storage URL; videos get a play badge
+/// because their poster frame is not part of the API payload.
+class MediaStrip extends StatelessWidget {
+  final List<dynamic> media;
+  final double height;
+
+  const MediaStrip({super.key, required this.media, this.height = 120});
+
+  @override
+  Widget build(BuildContext context) {
+    final items = media.whereType<Map>().toList();
+    if (items.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: height,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: items.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final item = Map<String, dynamic>.from(items[index]);
+          final url = item['url']?.toString() ?? '';
+          final isVideo = item['media_type'] == 'video';
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              width: height,
+              child: isVideo
+                  ? Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Container(
+                          color: AppColors.textSecondary.withValues(alpha: 0.15),
+                        ),
+                        const Center(
+                          child: CircleAvatar(
+                            radius: 18,
+                            backgroundColor: Colors.black54,
+                            child: Icon(Icons.play_arrow,
+                                color: Colors.white, size: 22),
+                          ),
+                        ),
+                      ],
+                    )
+                  : url.isEmpty
+                      ? const Center(
+                          child: Icon(
+                            Icons.broken_image_outlined,
+                            color: AppColors.textSecondary,
+                          ),
+                        )
+                      : Image.network(
+                          url,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stack) => const Center(
+                            child: Icon(
+                              Icons.broken_image_outlined,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 String _title(String? value) {
   if (value == null || value.isEmpty) return 'Unknown';
   return value
