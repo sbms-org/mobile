@@ -531,6 +531,10 @@ class _PostCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
+          if (post['media'] is List && (post['media'] as List).isNotEmpty) ...[
+            MediaStrip(media: post['media'] as List, height: 150),
+            const SizedBox(height: 12),
+          ],
           Text(
             caption,
             maxLines: 5,
