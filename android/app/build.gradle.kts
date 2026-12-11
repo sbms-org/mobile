@@ -45,6 +45,15 @@ android {
 
         }
     }
+
+    lint {
+        // AGP 9's lint crashes on the JDK 17 that Flutter pins
+        // ("NoSuchMethodError: java.util.List.removeLast()"). Keep lint out of
+        // release assembly; run `./gradlew lint` with a JDK 21+ toolchain when
+        // linting is needed.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 flutter {
