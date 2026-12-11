@@ -32,6 +32,8 @@ dependencies:
   google_fonts: ^8.0.2
   flutter_secure_storage: ^10.0.0
   http: ^1.2.2
+  http_parser: ^4.1.0
+  image_picker: 1.2.1
   logger: ^2.5.0
   firebase_core: ^4.15.2
   firebase_messaging: ^16.2.0

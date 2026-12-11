@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 
 import '../config/app_config.dart';
 import '../utils/logger.dart';
@@ -199,7 +200,14 @@ class ApiClient {
   }
 
   Future<String?> _doRefresh() async {
-    final refreshToken = await SecureStorageService.getRefreshToken();
+    final String? refreshToken;
+    try {
+      refreshToken = await SecureStorageService.getRefreshToken();
+    } catch (error) {
+      // Keyring/secure-storage failures are not an authentication decision.
+      AppLogger.w('Token refresh unavailable: $error');
+      return null;
+    }
     if (refreshToken == null || refreshToken.isEmpty) return null;
     try {
       final data = await _send(
@@ -216,11 +224,140 @@ class ApiClient {
         );
         return data['access_token'].toString();
       }
+    } on ApiException catch (error) {
+      AppLogger.w('Token refresh failed: $error');
+      // Only the server rejecting the refresh token ends the session. A
+      // timeout, dropped connection, or 5xx must keep the stored session so
+      // the next request can retry instead of forcing a re-login.
+      if (_rejectsSession(error.statusCode)) {
+        try {
+          await SecureStorageService.clearSession();
+        } catch (clearError) {
+          AppLogger.w('Could not clear the rejected session: $clearError');
+        }
+      }
     } catch (error) {
       AppLogger.w('Token refresh failed: $error');
-      await SecureStorageService.clearSession();
     }
     return null;
+  }
+
+  /// Whether an HTTP status means the refresh token itself is no longer valid.
+  static bool _rejectsSession(int? statusCode) {
+    if (statusCode == null) return false; // network error / timeout
+    if (statusCode >= 500) return false; // server problem, keep the session
+    if (statusCode == 408 || statusCode == 429) return false;
+    return statusCode >= 400 && statusCode < 500;
+  }
+
+  Future<http.Response> _sendMultipart(
+    Uri uri, {
+    required List<int> bytes,
+    required String filename,
+    required String mimeType,
+    required Map<String, String> fields,
+    required bool auth,
+  }) async {
+    final request = http.MultipartRequest('POST', uri);
+    request.headers.addAll(await _headers(auth: auth));
+    // MultipartRequest sets its own Content-Type, including the boundary.
+    request.headers.remove('Content-Type');
+    request.fields.addAll(fields);
+    request.files.add(
+      http.MultipartFile.fromBytes(
+        'file',
+        bytes,
+        filename: filename,
+        contentType: MediaType.parse(mimeType),
+      ),
+    );
+    final streamed = await _client
+        .send(request)
+        .timeout(const Duration(seconds: 180));
+    return http.Response.fromStream(streamed);
+  }
+
+  /// Uploads one file as `multipart/form-data`.
+  ///
+  /// Used by `/uploads/direct`: the API stores the bytes in object storage and
+  /// returns a `public_url` that is then attached to a domain record.
+  Future<dynamic> postMultipart(
+    String path, {
+    required List<int> bytes,
+    required String filename,
+    required String mimeType,
+    Map<String, String> fields = const {},
+    bool auth = true,
+  }) async {
+    final uri = _uri(path);
+    final stopwatch = Stopwatch()..start();
+    AppLogger.apiRequest('POST', uri);
+
+    http.Response response;
+    try {
+      response = await _sendMultipart(
+        uri,
+        bytes: bytes,
+        filename: filename,
+        mimeType: mimeType,
+        fields: fields,
+        auth: auth,
+      );
+      if (response.statusCode == 401 && auth && !_skipsRefresh(path)) {
+        final refreshed = await _refresh();
+        if (refreshed) {
+          response = await _sendMultipart(
+            uri,
+            bytes: bytes,
+            filename: filename,
+            mimeType: mimeType,
+            fields: fields,
+            auth: auth,
+          );
+        }
+      }
+    } on TimeoutException {
+      stopwatch.stop();
+      final error = ApiException('Upload timed out. Check your connection.');
+      AppLogger.apiFailure(
+        method: 'POST',
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
+    } on SocketException {
+      stopwatch.stop();
+      final error = ApiException('No internet connection.');
+      AppLogger.apiFailure(
+        method: 'POST',
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
+    } on http.ClientException {
+      stopwatch.stop();
+      final error = ApiException('Unable to reach the API.');
+      AppLogger.apiFailure(
+        method: 'POST',
+        uri: uri,
+        elapsed: stopwatch.elapsed,
+        error: error,
+      );
+      throw error;
+    }
+
+    stopwatch.stop();
+    AppLogger.apiResponse(
+      method: 'POST',
+      uri: uri,
+      statusCode: response.statusCode,
+      elapsed: stopwatch.elapsed,
+      body: response.body,
+    );
+
+    return _decode(response);
   }
 
   Future<dynamic> get(

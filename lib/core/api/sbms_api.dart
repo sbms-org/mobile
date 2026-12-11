@@ -233,8 +233,65 @@ class SbmsApi {
     return asMap(await _client.post('/work-posts', body: body));
   }
 
+  static Future<Map<String, dynamic>> workPost(String id) async {
+    return asMap(await _client.get('/work-posts/$id'));
+  }
+
+  static Future<Map<String, dynamic>> updateWorkPost(
+    String id,
+    Map<String, dynamic> body,
+  ) async {
+    return asMap(await _client.patch('/work-posts/$id', body: body));
+  }
+
+  static Future<void> deleteWorkPost(String id) async {
+    await _client.delete('/work-posts/$id');
+  }
+
   static Future<void> publishWorkPost(String id) async {
     await _client.post('/work-posts/$id/publish', body: const {});
+  }
+
+  static Future<void> hideWorkPost(String id) async {
+    await _client.post('/work-posts/$id/hide', body: const {});
+  }
+
+  static Future<void> unhideWorkPost(String id) async {
+    await _client.post('/work-posts/$id/unhide', body: const {});
+  }
+
+  /// Uploads one work-post media file and returns its `public_url`.
+  static Future<String> uploadWorkPostMedia({
+    required List<int> bytes,
+    required String filename,
+    required String mimeType,
+  }) async {
+    final data = await _client.postMultipart(
+      '/uploads/direct',
+      bytes: bytes,
+      filename: filename,
+      mimeType: mimeType,
+      fields: const {'purpose': 'work_post'},
+    );
+    final url = asMap(data)['public_url']?.toString();
+    if (url == null || url.isEmpty) {
+      throw ApiException('Upload did not return a public URL.');
+    }
+    return url;
+  }
+
+  static Future<void> addWorkPostMedia(
+    String postId,
+    List<Map<String, dynamic>> items,
+  ) async {
+    await _client.post('/work-posts/$postId/media', body: {'items': items});
+  }
+
+  static Future<void> removeWorkPostMedia(
+    String postId,
+    String mediaId,
+  ) async {
+    await _client.delete('/work-posts/$postId/media/$mediaId');
   }
 
   // -------------------------------------------------------------------------

@@ -231,6 +231,11 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
                             ],
                           ),
                           const SizedBox(height: 8),
+                          if (post['media'] is List &&
+                              (post['media'] as List).isNotEmpty) ...[
+                            MediaStrip(media: post['media'] as List, height: 140),
+                            const SizedBox(height: 8),
+                          ],
                           Text(
                             post['caption']?.toString() ??
                                 post['title_en']?.toString() ??
