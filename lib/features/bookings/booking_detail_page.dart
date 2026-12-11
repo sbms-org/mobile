@@ -458,19 +458,21 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
           ),
         ],
         if (['completed', 'settled'].contains(status)) ...[
-          const SizedBox(height: 20),
-          const SectionHeading('Rating & review'),
-          _ReviewSection(
-            reviews: _reviews,
-            viewerId: user.id,
-            viewerIsClient: clientSide,
-            windowClosed: _reviewWindowClosed(booking),
-            rating: _rating,
-            commentController: _reviewComment,
-            submitting: _reviewing,
-            onRate: (value) => setState(() => _rating = value),
-            onSubmit: _submitReview,
-          ),
+          if (clientSide || _reviews.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            const SectionHeading('Rating & review'),
+            _ReviewSection(
+              reviews: _reviews,
+              viewerId: user.id,
+              viewerIsClient: clientSide,
+              windowClosed: _reviewWindowClosed(booking),
+              rating: _rating,
+              commentController: _reviewComment,
+              submitting: _reviewing,
+              onRate: (value) => setState(() => _rating = value),
+              onSubmit: _submitReview,
+            ),
+          ],
           if (providerSide) ...[
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -721,7 +723,7 @@ class _ReviewSection extends StatelessWidget {
 
     return Column(
       children: [
-        if (mine.isEmpty)
+        if (viewerIsClient && mine.isEmpty)
           windowClosed
               ? const AppCard(
                   child: Text(
@@ -736,19 +738,17 @@ class _ReviewSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        viewerIsClient ? 'How was the work?' : 'How was the client?',
-                        style: const TextStyle(
+                      const Text(
+                        'How was the work?',
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14.5,
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text(
-                        viewerIsClient
-                            ? 'Rate the provider and share what the experience was like.'
-                            : 'Rate the client and share how the job went.',
-                        style: const TextStyle(
+                      const Text(
+                        'Rate the provider and share what the experience was like.',
+                        style: TextStyle(
                           fontSize: 12.5,
                           color: AppColors.textSecondary,
                           height: 1.4,
