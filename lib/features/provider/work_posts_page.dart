@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/api/sbms_api.dart';
+import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
@@ -59,7 +60,10 @@ class WorkPostsPage extends StatefulWidget {
 
 class _WorkPostsPageState extends State<WorkPostsPage> {
   List<Map<String, dynamic>> _posts = const [];
+  List<Map<String, dynamic>> _reviews = const [];
   bool _loading = true;
+  bool _pickingBooking = false;
+  int _tab = 0;
   String? _error;
 
   @override
@@ -74,9 +78,15 @@ class _WorkPostsPageState extends State<WorkPostsPage> {
       _error = null;
     });
     try {
-      final posts = await SbmsApi.myWorkPosts();
+      final results = await Future.wait([
+        SbmsApi.myWorkPosts(),
+        SbmsApi.receivedReviews(),
+      ]);
       if (!mounted) return;
-      setState(() => _posts = posts);
+      setState(() {
+        _posts = results[0];
+        _reviews = results[1];
+      });
     } catch (error) {
       if (mounted) setState(() => _error = describeError(error));
     } finally {
@@ -84,11 +94,74 @@ class _WorkPostsPageState extends State<WorkPostsPage> {
     }
   }
 
-  Future<void> _openEditor([Map<String, dynamic>? post]) async {
+  Future<void> _openEditor([
+    Map<String, dynamic>? post,
+    Map<String, dynamic>? booking,
+  ]) async {
     final changed = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => WorkPostEditorPage(post: post)),
+      MaterialPageRoute(
+        builder: (_) => WorkPostEditorPage(post: post, booking: booking),
+      ),
     );
     if (changed == true) await _load();
+  }
+
+  Future<void> _newPost() async {
+    if (_pickingBooking) return;
+    setState(() => _pickingBooking = true);
+    try {
+      final bookingResult = await SbmsApi.bookings();
+      final bookings = SbmsApi.asList(bookingResult);
+      if (!mounted) return;
+      final user = AuthScope.of(context, listen: false).user;
+      final used = _posts
+          .map((post) => post['booking_id']?.toString())
+          .whereType<String>()
+          .toSet();
+      final completed = bookings.where((booking) {
+        final status = booking['status']?.toString();
+        final providerSide =
+            booking['provider_user_id'] == user?.id ||
+            booking['assigned_staff_id'] == user?.id;
+        return providerSide && const ['completed', 'settled'].contains(status);
+      }).toList();
+      final eligible = completed
+          .where((booking) => !used.contains(booking['id']?.toString()))
+          .toList();
+      if (!mounted) return;
+      if (eligible.isEmpty) {
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('No completed jobs available'),
+            content: Text(
+              completed.isEmpty
+                  ? 'A work post is created from a completed booking. Complete a job first.'
+                  : 'Every completed booking already has a work post. Edit the existing post from this tab.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('OK'),
+              ),
+            ],
+          ),
+        );
+        return;
+      }
+      final selected = await showModalBottomSheet<Map<String, dynamic>>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (context) => _BookingPickerSheet(bookings: eligible),
+      );
+      if (selected == null) return;
+      await _openEditor(null, selected);
+    } catch (error) {
+      if (mounted) showActionError(context, error);
+    } finally {
+      if (mounted) setState(() => _pickingBooking = false);
+    }
   }
 
   Future<void> _act(String id, String action) async {
@@ -100,6 +173,11 @@ class _WorkPostsPageState extends State<WorkPostsPage> {
           await SbmsApi.hideWorkPost(id);
         case 'unhide':
           await SbmsApi.unhideWorkPost(id);
+        case 'consent':
+          await SbmsApi.requestWorkPostConsent(id);
+      }
+      if (mounted && action == 'consent') {
+        showAppSnack(context, 'Consent request sent to the client');
       }
       await _load();
     } catch (error) {
@@ -146,39 +224,113 @@ class _WorkPostsPageState extends State<WorkPostsPage> {
           IconButton(onPressed: _load, icon: const Icon(Icons.refresh)),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openEditor(),
-        icon: const Icon(Icons.add_a_photo_outlined),
-        label: const Text('New post'),
+      floatingActionButton: _tab == 0
+          ? FloatingActionButton.extended(
+              onPressed: _pickingBooking ? null : _newPost,
+              icon: _pickingBooking
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.add_a_photo_outlined),
+              label: Text(_pickingBooking ? 'Loading…' : 'New post'),
+            )
+          : null,
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: SegmentedButton<int>(
+              segments: const [
+                ButtonSegment(
+                  value: 0,
+                  label: Text('Work posts'),
+                  icon: Icon(Icons.photo_library_outlined, size: 18),
+                ),
+                ButtonSegment(
+                  value: 1,
+                  label: Text('Reviews'),
+                  icon: Icon(Icons.star_outline_rounded, size: 18),
+                ),
+              ],
+              selected: {_tab},
+              onSelectionChanged: (value) =>
+                  setState(() => _tab = value.first),
+            ),
+          ),
+          Expanded(
+            child: _loading
+                ? const LoadingView()
+                : _error != null
+                    ? ErrorView(message: _error!, onRetry: _load)
+                    : _tab == 0
+                        ? _buildPosts()
+                        : _buildReviews(),
+          ),
+        ],
       ),
-      body: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const LoadingView()
-            : _error != null
-            ? ErrorView(message: _error!, onRetry: _load)
-            : _posts.isEmpty
-            ? const EmptyState(
-                icon: Icons.photo_library_outlined,
-                title: 'No work posts yet',
-                message:
-                    'Share finished jobs to build trust. Posts backed by a completed booking show a verified badge.',
-              )
-            : ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 90),
-                itemCount: _posts.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final post = _posts[index];
-                  return _WorkPostCard(
-                    post: post,
-                    onEdit: () => _openEditor(post),
-                    onDelete: () => _delete(post),
-                    onAct: (action) => _act(post['id'].toString(), action),
-                  );
-                },
-              ),
-      ),
+    );
+  }
+
+  Widget _buildPosts() {
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: _posts.isEmpty
+          ? ListView(
+              padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
+              children: const [
+                EmptyState(
+                  icon: Icons.photo_library_outlined,
+                  title: 'No work posts yet',
+                  message:
+                      'Create a post from a completed booking to share the finished job. Your posts and client reviews stay together here.',
+                ),
+              ],
+            )
+          : ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 90),
+              itemCount: _posts.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                final post = _posts[index];
+                return _WorkPostCard(
+                  post: post,
+                  onEdit: () => _openEditor(post),
+                  onDelete: () => _delete(post),
+                  onAct: (action) => _act(post['id'].toString(), action),
+                );
+              },
+            ),
+    );
+  }
+
+  Widget _buildReviews() {
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: _reviews.isEmpty
+          ? ListView(
+              padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
+              children: const [
+                EmptyState(
+                  icon: Icons.star_outline_rounded,
+                  title: 'No reviews yet',
+                  message:
+                      'Reviews clients leave after a completed job appear here next to your work posts.',
+                ),
+              ],
+            )
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+              children: [
+                _ReviewsSummary(reviews: _reviews),
+                const SizedBox(height: 12),
+                for (final review in _reviews) ...[
+                  _ReceivedReviewCard(review: review),
+                  const SizedBox(height: 12),
+                ],
+              ],
+            ),
     );
   }
 }
@@ -199,6 +351,12 @@ class _WorkPostCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final status = post['status']?.toString() ?? 'draft';
+    final needsConsent = const [
+      'consent_pending',
+      'consent_declined',
+      'consent_revoked',
+    ].contains(status);
+    final consentRequested = status == 'consent_requested';
     final media = post['media'] is List
         ? (post['media'] as List).whereType<Map>().toList()
         : const <Map>[];
@@ -236,7 +394,8 @@ class _WorkPostCard extends StatelessWidget {
                   if (value == 'delete') onDelete();
                   if (value == 'publish' ||
                       value == 'hide' ||
-                      value == 'unhide') {
+                      value == 'unhide' ||
+                      value == 'consent') {
                     onAct(value);
                   }
                 },
@@ -246,6 +405,15 @@ class _WorkPostCard extends StatelessWidget {
                     const PopupMenuItem(value: 'hide', child: Text('Hide'))
                   else if (status == 'hidden')
                     const PopupMenuItem(value: 'unhide', child: Text('Unhide'))
+                  else if (needsConsent || consentRequested)
+                    PopupMenuItem(
+                      value: 'consent',
+                      child: Text(
+                        consentRequested
+                            ? 'Resend consent request'
+                            : 'Request consent',
+                      ),
+                    )
                   else
                     const PopupMenuItem(
                       value: 'publish',
@@ -333,6 +501,13 @@ class _WorkPostCard extends StatelessWidget {
                 TextButton(
                   onPressed: () => onAct('unhide'),
                   child: const Text('Unhide'),
+                )
+              else if (needsConsent || consentRequested)
+                TextButton(
+                  onPressed: () => onAct('consent'),
+                  child: Text(
+                    consentRequested ? 'Resend request' : 'Request consent',
+                  ),
                 )
               else
                 TextButton(
@@ -424,10 +599,238 @@ class _MediaThumb extends StatelessWidget {
   }
 }
 
+class _BookingPickerSheet extends StatelessWidget {
+  final List<Map<String, dynamic>> bookings;
+
+  const _BookingPickerSheet({required this.bookings});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.75,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Choose a completed job',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'The work post will be linked to this booking and show a verified badge.',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.textSecondary,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Flexible(
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: bookings.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final booking = bookings[index];
+                    final service = booking['service'] is Map
+                        ? Map<String, dynamic>.from(booking['service'] as Map)
+                        : const <String, dynamic>{};
+                    final client =
+                        booking['client_name']?.toString() ?? 'Client';
+                    return AppCard(
+                      onTap: () => Navigator.pop(context, booking),
+                      child: Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: 18,
+                            backgroundColor: AppColors.secondary,
+                            child: Icon(
+                              Icons.check_circle_outline,
+                              size: 20,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  service['title']?.toString() ?? 'Completed job',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '$client · ${dateTimeLabel(booking['starts_at'])}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right,
+                            color: AppColors.textSecondary,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewsSummary extends StatelessWidget {
+  final List<Map<String, dynamic>> reviews;
+
+  const _ReviewsSummary({required this.reviews});
+
+  @override
+  Widget build(BuildContext context) {
+    final ratings = reviews
+        .map((review) => int.tryParse(review['rating']?.toString() ?? '') ?? 0)
+        .where((rating) => rating > 0)
+        .toList();
+    final average = ratings.isEmpty
+        ? 0.0
+        : ratings.reduce((a, b) => a + b) / ratings.length;
+    return AppCard(
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                average.toStringAsFixed(1),
+                style: const TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(height: 4),
+              StarRow(rating: average.round(), size: 20),
+            ],
+          ),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Text(
+              '${reviews.length} client '
+              '${reviews.length == 1 ? 'review' : 'reviews'} from completed jobs.',
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReceivedReviewCard extends StatelessWidget {
+  final Map<String, dynamic> review;
+
+  const _ReceivedReviewCard({required this.review});
+
+  @override
+  Widget build(BuildContext context) {
+    final comment = review['comment']?.toString() ?? '';
+    final service = review['service_title']?.toString() ?? '';
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  review['reviewer_name']?.toString() ?? 'Client',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              StarRow(
+                rating: int.tryParse(review['rating']?.toString() ?? '') ?? 0,
+                size: 18,
+              ),
+            ],
+          ),
+          if (service.isNotEmpty) ...[
+            const SizedBox(height: 3),
+            Text(
+              service,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+          if (comment.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              comment,
+              style: const TextStyle(fontSize: 13.5, height: 1.45),
+            ),
+          ],
+          const SizedBox(height: 6),
+          Text(
+            dateTimeLabel(review['created_at']),
+            style: const TextStyle(
+              fontSize: 11.5,
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class WorkPostEditorPage extends StatefulWidget {
   final Map<String, dynamic>? post;
 
-  const WorkPostEditorPage({super.key, this.post});
+  /// A completed booking that verifies this post. Creating a work post always
+  /// starts from one of the provider's completed bookings.
+  final String? bookingId;
+  final Map<String, dynamic>? booking;
+
+  const WorkPostEditorPage({
+    super.key,
+    this.post,
+    this.bookingId,
+    this.booking,
+  });
 
   @override
   State<WorkPostEditorPage> createState() => _WorkPostEditorPageState();
@@ -455,9 +858,17 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
   void initState() {
     super.initState();
     final post = widget.post;
-    _title = TextEditingController(text: post?['title_en']?.toString() ?? '');
+    final bookingService = widget.booking?['service'] is Map
+        ? Map<String, dynamic>.from(widget.booking!['service'] as Map)
+        : const <String, dynamic>{};
+    _title = TextEditingController(
+      text: post?['title_en']?.toString() ??
+          bookingService['title']?.toString() ??
+          '',
+    );
     _caption = TextEditingController(text: post?['caption']?.toString() ?? '');
-    _isRemote = post?['is_remote'] == true;
+    _isRemote =
+        post?['is_remote'] == true || widget.booking?['is_remote'] == true;
     _postId = post?['id']?.toString();
     _existingMedia = post?['media'] is List
         ? (post!['media'] as List)
@@ -465,8 +876,10 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
               .map((item) => Map<String, dynamic>.from(item))
               .toList()
         : [];
-    // Editing keeps the current visibility; a new post defaults to publishing.
-    _publishNow = !_isEditing && post?['status'] == null;
+    // Editing keeps the current visibility; a new post defaults to publishing,
+    // except a verified job, which waits for the client's consent.
+    _publishNow =
+        !_isEditing && post?['status'] == null && widget.bookingId == null;
   }
 
   @override
@@ -595,6 +1008,14 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
       );
       return;
     }
+    if (!_isEditing && widget.bookingId == null) {
+      showAppSnack(
+        context,
+        'Choose a completed booking before creating a work post.',
+        error: true,
+      );
+      return;
+    }
 
     setState(() {
       _saving = true;
@@ -612,6 +1033,7 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
         });
       } else {
         final created = await SbmsApi.createWorkPost({
+          if (widget.bookingId != null) 'booking_id': widget.bookingId,
           if (title.isNotEmpty) 'title_en': title,
           if (caption.isNotEmpty) 'caption': caption,
           'is_remote': _isRemote,
@@ -645,20 +1067,24 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
         await SbmsApi.addWorkPostMedia(postId, items);
       }
 
+      String? publishError;
       if (_publishNow) {
         setState(() => _progress = 'Publishing…');
         try {
           await SbmsApi.publishWorkPost(postId);
         } catch (error) {
           // The post is saved; a verified job may still need client consent.
-          if (mounted) showActionError(context, error);
+          publishError = describeError(error);
         }
       }
 
       if (!mounted) return;
       showAppSnack(
         context,
-        wasEditing ? 'Work post updated' : 'Work post created',
+        publishError == null
+            ? (wasEditing ? 'Work post updated' : 'Work post created')
+            : 'Saved, but not published: $publishError',
+        error: publishError != null,
       );
       Navigator.of(context).pop(true);
     } catch (error) {
@@ -675,6 +1101,12 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
 
   @override
   Widget build(BuildContext context) {
+    final bookingService = widget.booking?['service'] is Map
+        ? Map<String, dynamic>.from(widget.booking!['service'] as Map)
+        : const <String, dynamic>{};
+    final bookingTitle = bookingService['title']?.toString() ?? '';
+    final verified =
+        widget.bookingId != null || widget.post?['type'] == 'verified_job';
     return Scaffold(
       appBar: AppBar(
         title: Text(_isEditing ? 'Edit work post' : 'New work post'),
@@ -693,9 +1125,9 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    _isEditing
-                        ? 'Editing a verified job after consent requires a new consent request. Changing media always does.'
-                        : 'Posts are public. Add up to $_maxMedia photos or $_maxVideos videos (60 seconds each). A verified job needs the client\'s consent before it can be published.',
+                    verified
+                        ? 'Verified job${bookingTitle.isEmpty ? '' : ': $bookingTitle'}. Add up to $_maxMedia photos or $_maxVideos videos (60 seconds each). The client must grant consent before this post can be published, and changing media resets that consent.'
+                        : 'Posts are public. Add up to $_maxMedia photos or $_maxVideos videos (60 seconds each).',
                     style: const TextStyle(fontSize: 12.5, height: 1.45),
                   ),
                 ),
@@ -789,9 +1221,11 @@ class _WorkPostEditorPageState extends State<WorkPostEditorPage> {
             contentPadding: EdgeInsets.zero,
             title: Text(_isEditing ? 'Publish after saving' : 'Publish now'),
             subtitle: Text(
-              _isEditing
-                  ? 'Re-publish this post when you are done.'
-                  : 'Verified jobs stay unpublished until the client consents.',
+              verified
+                  ? 'Verified jobs stay unpublished until the client consents.'
+                  : _isEditing
+                      ? 'Re-publish this post when you are done.'
+                      : 'Publish immediately after saving.',
             ),
             value: _publishNow,
             onChanged: _saving

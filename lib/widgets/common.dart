@@ -630,6 +630,32 @@ class MediaStrip extends StatelessWidget {
   }
 }
 
+/// A compact, read-only 1–5 star rating.
+class StarRow extends StatelessWidget {
+  final int rating;
+  final double size;
+
+  const StarRow({super.key, required this.rating, this.size = 16});
+
+  @override
+  Widget build(BuildContext context) {
+    final value = rating.clamp(0, 5);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var index = 1; index <= 5; index++)
+          Icon(
+            index <= value ? Icons.star_rounded : Icons.star_border_rounded,
+            size: size,
+            color: index <= value
+                ? const Color(0xFFF5A623)
+                : AppColors.textSecondary,
+          ),
+      ],
+    );
+  }
+}
+
 String _title(String? value) {
   if (value == null || value.isEmpty) return 'Unknown';
   return value

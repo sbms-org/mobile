@@ -208,6 +208,31 @@ class SbmsApi {
     return asList(await _client.get('/bookings/$bookingId/suggested-meeting-places'));
   }
 
+  static Future<List<Map<String, dynamic>>> bookingReviews(
+    String bookingId,
+  ) async {
+    return asList(await _client.get('/bookings/$bookingId/reviews'));
+  }
+
+  static Future<Map<String, dynamic>> createBookingReview(
+    String bookingId, {
+    required int rating,
+    String? comment,
+  }) async {
+    return asMap(await _client.post(
+      '/bookings/$bookingId/reviews',
+      body: {
+        'rating': rating,
+        if (comment != null && comment.isNotEmpty) 'comment': comment,
+      },
+    ));
+  }
+
+  /// Reviews that other people wrote about the signed-in user.
+  static Future<List<Map<String, dynamic>>> receivedReviews() async {
+    return asList(await _client.get('/me/reviews'));
+  }
+
   // -------------------------------------------------------------------------
   // Work posts
   // -------------------------------------------------------------------------
@@ -225,7 +250,7 @@ class SbmsApi {
   }
 
   static Future<List<Map<String, dynamic>>> myWorkPosts() async {
-    final data = await _client.get('/me/work-posts');
+    final data = await _client.get('/me/work-posts', query: {'limit': 100});
     return asList(data);
   }
 
@@ -258,6 +283,10 @@ class SbmsApi {
 
   static Future<void> unhideWorkPost(String id) async {
     await _client.post('/work-posts/$id/unhide', body: const {});
+  }
+
+  static Future<void> requestWorkPostConsent(String id) async {
+    await _client.post('/work-posts/$id/request-consent', body: const {});
   }
 
   /// Uploads one work-post media file and returns its `public_url`.
