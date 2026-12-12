@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/api/api_client.dart';
 import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/formatters.dart';
@@ -202,6 +203,13 @@ class _ConsentDecisionPageState extends State<ConsentDecisionPage> {
             : 'Consent granted. The provider can publish this post.',
       );
       Navigator.of(context).pop(true);
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      if (_isStaleConsent(error)) {
+        _leaveAfterStaleConsent();
+      } else {
+        showActionError(context, error);
+      }
     } catch (error) {
       if (mounted) showActionError(context, error);
     } finally {
@@ -216,11 +224,32 @@ class _ConsentDecisionPageState extends State<ConsentDecisionPage> {
       if (!mounted) return;
       showAppSnack(context, 'Consent withdrawn');
       Navigator.of(context).pop(true);
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      if (_isStaleConsent(error)) {
+        _leaveAfterStaleConsent();
+      } else {
+        showActionError(context, error);
+      }
     } catch (error) {
       if (mounted) showActionError(context, error);
     } finally {
       if (mounted) setState(() => _deciding = false);
     }
+  }
+
+  /// A 404 means the request (or its post) is gone; a 409 means the request
+  /// was superseded or invalidated by a media change. Either way the inbox
+  /// is stale, so return to it for a fresh load instead of dead-ending here.
+  bool _isStaleConsent(ApiException error) =>
+      error.statusCode == 404 || error.statusCode == 409;
+
+  void _leaveAfterStaleConsent() {
+    showAppSnack(
+      context,
+      'This consent request is no longer available. Refreshing…',
+    );
+    Navigator.of(context).pop(true);
   }
 
   @override
