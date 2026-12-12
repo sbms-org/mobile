@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
 
+/// Providers publish an offering by choosing a category and one of its
+/// curated service types. Titles and descriptions come from the catalog so the
+/// same work is named the same way everywhere; price and duration stay
+/// optional.
 class AddServicePage extends StatefulWidget {
   const AddServicePage({super.key});
 
@@ -13,15 +18,16 @@ class AddServicePage extends StatefulWidget {
 }
 
 class _AddServicePageState extends State<AddServicePage> {
-  final _title = TextEditingController();
-  final _description = TextEditingController();
   final _price = TextEditingController();
-  final _duration = TextEditingController(text: '60');
+  final _duration = TextEditingController();
   List<Map<String, dynamic>> _categories = const [];
+  List<Map<String, dynamic>> _serviceTypes = const [];
   String? _categoryId;
-  String _pricing = 'fixed';
+  String? _serviceTypeId;
+  String _pricing = 'quote';
   bool _remote = false;
   bool _loading = false;
+  bool _typesLoading = false;
 
   @override
   void initState() {
@@ -33,55 +39,90 @@ class _AddServicePageState extends State<AddServicePage> {
     try {
       final categories = await SbmsApi.categories();
       if (!mounted) return;
-      setState(() {
-        _categories = categories;
-        _categoryId = categories.isNotEmpty
-            ? categories.first['id']?.toString()
-            : null;
-      });
+      setState(() => _categories = categories);
+      if (categories.isNotEmpty) {
+        final first = categories.first['id']?.toString();
+        await _selectCategory(first);
+      }
     } catch (error) {
       if (mounted) showActionError(context, error);
     }
   }
 
+  Future<void> _selectCategory(String? categoryId) async {
+    setState(() {
+      _categoryId = categoryId;
+      _serviceTypeId = null;
+      _serviceTypes = const [];
+      _typesLoading = true;
+    });
+    if (categoryId == null) {
+      setState(() => _typesLoading = false);
+      return;
+    }
+    try {
+      final types = await SbmsApi.serviceTypes(categoryId: categoryId);
+      if (!mounted || _categoryId != categoryId) return;
+      setState(() => _serviceTypes = types);
+    } catch (error) {
+      if (mounted) showActionError(context, error);
+    } finally {
+      if (mounted) setState(() => _typesLoading = false);
+    }
+  }
+
+  Map<String, dynamic>? get _selectedType {
+    for (final type in _serviceTypes) {
+      if (type['id']?.toString() == _serviceTypeId) return type;
+    }
+    return null;
+  }
+
+  void _onPriceChanged(String value) {
+    final hasPrice = value.trim().isNotEmpty;
+    setState(() {
+      if (hasPrice && _pricing == 'quote') _pricing = 'fixed';
+      if (!hasPrice) _pricing = 'quote';
+    });
+  }
+
   @override
   void dispose() {
-    _title.dispose();
-    _description.dispose();
     _price.dispose();
     _duration.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
-    if (_categoryId == null) {
-      showAppSnack(context, 'Choose a category', error: true);
+    if (_serviceTypeId == null) {
+      showAppSnack(context, 'Choose a service', error: true);
       return;
     }
-    if (_title.text.trim().isEmpty) {
-      showAppSnack(context, 'Add a service title', error: true);
-      return;
-    }
+    final priceText = _price.text.trim();
+    final durationText = _duration.text.trim();
     final priceMinor =
-        ((double.tryParse(_price.text.trim()) ?? 0) * 100).round();
-    if (priceMinor <= 0) {
-      showAppSnack(context, 'Enter a valid price', error: true);
+        priceText.isEmpty ? null : ((double.tryParse(priceText) ?? 0) * 100).round();
+    if (priceText.isNotEmpty && (priceMinor == null || priceMinor <= 0)) {
+      showAppSnack(context, 'Enter a valid price or leave it empty', error: true);
+      return;
+    }
+    final duration = durationText.isEmpty ? null : int.tryParse(durationText);
+    if (durationText.isNotEmpty && (duration == null || duration <= 0)) {
+      showAppSnack(context, 'Enter a valid duration or leave it empty', error: true);
       return;
     }
     setState(() => _loading = true);
     try {
       await SbmsApi.createService({
-        'category_id': _categoryId,
-        'title': _title.text.trim(),
-        'description': _description.text.trim(),
-        'pricing_model': _pricing,
-        'base_price_minor': priceMinor,
-        'duration_min': int.tryParse(_duration.text) ?? 60,
+        'service_type_id': _serviceTypeId,
+        if (priceMinor != null) 'base_price_minor': priceMinor,
+        if (duration != null) 'duration_min': duration,
+        'pricing_model': priceMinor == null ? 'quote' : _pricing,
         'is_remote': _remote,
       });
       if (!mounted) return;
       showAppSnack(context, 'Service published');
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
     } catch (error) {
       if (mounted) showActionError(context, error);
     } finally {
@@ -91,6 +132,7 @@ class _AddServicePageState extends State<AddServicePage> {
 
   @override
   Widget build(BuildContext context) {
+    final selected = _selectedType;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Add service'),
@@ -108,31 +150,82 @@ class _AddServicePageState extends State<AddServicePage> {
               for (final category in _categories)
                 DropdownMenuItem(
                   value: category['id'].toString(),
-                  child: Text(category['name_en']?.toString() ?? 'Category'),
+                  child: Text(
+                    localizedField(context, category, fallback: 'Category'),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
             ],
-            onChanged: (value) => setState(() => _categoryId = value),
+            onChanged: (value) => _selectCategory(value),
           ),
           const SizedBox(height: 14),
-          TextField(
-            controller: _title,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Service title',
-              prefixIcon: Icon(Icons.design_services_outlined),
+          DropdownButtonFormField<String>(
+            initialValue: _serviceTypeId,
+            decoration: InputDecoration(
+              labelText: 'Service',
+              prefixIcon: const Icon(Icons.design_services_outlined),
+              suffixIcon: _typesLoading
+                  ? const Padding(
+                      padding: EdgeInsets.all(14),
+                      child: SizedBox(
+                        height: 16,
+                        width: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : null,
             ),
+            items: [
+              for (final type in _serviceTypes)
+                DropdownMenuItem(
+                  value: type['id'].toString(),
+                  child: Text(
+                    _serviceLabel(type),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: _typesLoading
+                ? null
+                : (value) => setState(() => _serviceTypeId = value),
           ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: _description,
-            maxLines: 4,
-            maxLength: 1000,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Description',
-              alignLabelWithHint: true,
+          if (!_typesLoading && _serviceTypes.isEmpty) ...[
+            const SizedBox(height: 8),
+            const Text(
+              'No services are available in this category yet.',
+              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
             ),
-          ),
+          ],
+          if (selected != null) ...[
+            const SizedBox(height: 16),
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    localizedField(context, selected,
+                        fallback: 'Service name'),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    localizedField(context, selected,
+                        field: 'description',
+                        fallback: 'No description'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
@@ -140,8 +233,9 @@ class _AddServicePageState extends State<AddServicePage> {
                   controller: _price,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: _onPriceChanged,
                   decoration: const InputDecoration(
-                    labelText: 'Price',
+                    labelText: 'Price (optional)',
                     prefixIcon: Icon(Icons.payments_outlined),
                   ),
                 ),
@@ -152,7 +246,7 @@ class _AddServicePageState extends State<AddServicePage> {
                   controller: _duration,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
-                    labelText: 'Duration (min)',
+                    labelText: 'Duration (optional)',
                     prefixIcon: Icon(Icons.schedule),
                   ),
                 ),
@@ -170,9 +264,10 @@ class _AddServicePageState extends State<AddServicePage> {
               DropdownMenuItem(value: 'fixed', child: Text('Fixed price')),
               DropdownMenuItem(value: 'hourly', child: Text('Per hour')),
               DropdownMenuItem(value: 'per_item', child: Text('Per item')),
-              DropdownMenuItem(value: 'quote', child: Text('Quote on request')),
+              DropdownMenuItem(value: 'quote', child: Text('Price on request')),
             ],
             onChanged: (value) {
+              if (value == 'quote') _price.clear();
               if (value != null) setState(() => _pricing = value);
             },
           ),
@@ -193,5 +288,13 @@ class _AddServicePageState extends State<AddServicePage> {
         ],
       ),
     );
+  }
+
+  String _serviceLabel(Map<String, dynamic> type) {
+    final en = (type['name_en'] ?? '').toString().trim();
+    final am = (type['name_am'] ?? '').toString().trim();
+    if (en.isEmpty) return am.isEmpty ? 'Service' : am;
+    if (am.isEmpty) return en;
+    return '$en · $am';
   }
 }
