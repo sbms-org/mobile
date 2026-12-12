@@ -142,6 +142,7 @@ class _AddServicePageState extends State<AddServicePage> {
         children: [
           DropdownButtonFormField<String>(
             initialValue: _categoryId,
+            isExpanded: true,
             decoration: const InputDecoration(
               labelText: 'Category',
               prefixIcon: Icon(Icons.category_outlined),
@@ -152,6 +153,7 @@ class _AddServicePageState extends State<AddServicePage> {
                   value: category['id'].toString(),
                   child: Text(
                     localizedField(context, category, fallback: 'Category'),
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -161,6 +163,7 @@ class _AddServicePageState extends State<AddServicePage> {
           const SizedBox(height: 14),
           DropdownButtonFormField<String>(
             initialValue: _serviceTypeId,
+            isExpanded: true,
             decoration: InputDecoration(
               labelText: 'Service',
               prefixIcon: const Icon(Icons.design_services_outlined),
@@ -181,6 +184,7 @@ class _AddServicePageState extends State<AddServicePage> {
                   value: type['id'].toString(),
                   child: Text(
                     _serviceLabel(type),
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
