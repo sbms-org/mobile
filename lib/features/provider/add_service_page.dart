@@ -140,13 +140,10 @@ class _AddServicePageState extends State<AddServicePage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
-          DropdownButtonFormField<String>(
-            initialValue: _categoryId,
-            isExpanded: true,
-            decoration: const InputDecoration(
-              labelText: 'Category',
-              prefixIcon: Icon(Icons.category_outlined),
-            ),
+          _CatalogDropdown(
+            label: 'Category',
+            icon: Icons.category_outlined,
+            value: _categoryId,
             items: [
               for (final category in _categories)
                 DropdownMenuItem(
@@ -158,26 +155,24 @@ class _AddServicePageState extends State<AddServicePage> {
                   ),
                 ),
             ],
-            onChanged: (value) => _selectCategory(value),
+            onChanged: _selectCategory,
           ),
           const SizedBox(height: 14),
-          DropdownButtonFormField<String>(
-            initialValue: _serviceTypeId,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Service',
-              prefixIcon: const Icon(Icons.design_services_outlined),
-              suffixIcon: _typesLoading
-                  ? const Padding(
-                      padding: EdgeInsets.all(14),
-                      child: SizedBox(
-                        height: 16,
-                        width: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  : null,
-            ),
+          _CatalogDropdown(
+            label: 'Service',
+            icon: Icons.design_services_outlined,
+            value: _serviceTypeId,
+            enabled: !_typesLoading,
+            suffixIcon: _typesLoading
+                ? const Padding(
+                    padding: EdgeInsets.all(14),
+                    child: SizedBox(
+                      height: 16,
+                      width: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : null,
             items: [
               for (final type in _serviceTypes)
                 DropdownMenuItem(
@@ -189,9 +184,7 @@ class _AddServicePageState extends State<AddServicePage> {
                   ),
                 ),
             ],
-            onChanged: _typesLoading
-                ? null
-                : (value) => setState(() => _serviceTypeId = value),
+            onChanged: (value) => setState(() => _serviceTypeId = value),
           ),
           if (!_typesLoading && _serviceTypes.isEmpty) ...[
             const SizedBox(height: 8),
@@ -258,12 +251,10 @@ class _AddServicePageState extends State<AddServicePage> {
             ],
           ),
           const SizedBox(height: 14),
-          DropdownButtonFormField<String>(
-            initialValue: _pricing,
-            decoration: const InputDecoration(
-              labelText: 'Pricing',
-              prefixIcon: Icon(Icons.price_change_outlined),
-            ),
+          _CatalogDropdown(
+            label: 'Pricing',
+            icon: Icons.price_change_outlined,
+            value: _pricing,
             items: const [
               DropdownMenuItem(value: 'fixed', child: Text('Fixed price')),
               DropdownMenuItem(value: 'hourly', child: Text('Per hour')),
@@ -300,5 +291,56 @@ class _AddServicePageState extends State<AddServicePage> {
     if (en.isEmpty) return am.isEmpty ? 'Service' : am;
     if (am.isEmpty) return en;
     return '$en · $am';
+  }
+}
+
+/// Dropdown that keeps its form-field look but limits the open menu width, so
+/// the menu never covers the whole screen and the area beside it can be tapped
+/// to dismiss it.
+class _CatalogDropdown extends StatelessWidget {
+  const _CatalogDropdown({
+    required this.label,
+    required this.icon,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+    this.enabled = true,
+    this.suffixIcon,
+  });
+
+  final String label;
+  final IconData icon;
+  final String? value;
+  final List<DropdownMenuItem<String>> items;
+  final ValueChanged<String?>? onChanged;
+  final bool enabled;
+  final Widget? suffixIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final menuWidth =
+        (MediaQuery.sizeOf(context).width - 96).clamp(220.0, 420.0).toDouble();
+    return InputDecorator(
+      isEmpty: value == null || value!.isEmpty,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(icon),
+        suffixIcon: suffixIcon,
+        enabled: enabled,
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: value,
+          isExpanded: true,
+          isDense: true,
+          padding: EdgeInsets.zero,
+          menuWidth: menuWidth,
+          borderRadius: BorderRadius.circular(14),
+          icon: const Icon(Icons.arrow_drop_down),
+          items: items,
+          onChanged: enabled ? onChanged : null,
+        ),
+      ),
+    );
   }
 }
