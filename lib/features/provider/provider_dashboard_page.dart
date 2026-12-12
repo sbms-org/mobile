@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/api/sbms_api.dart';
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
 import '../bookings/bookings_page.dart';
@@ -430,14 +431,19 @@ class _ProviderDashboardPageState extends State<ProviderDashboardPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            service['title']?.toString() ?? 'Service',
+                            localizedField(context, service,
+                                fallback: 'Service'),
                             style: const TextStyle(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            '${service['duration_min'] ?? '—'} min • ${service['is_remote'] == 1 ? 'Remote' : 'On-site'}',
+                            [
+                              if (service['duration_min'] != null)
+                                '${service['duration_min']} min',
+                              service['is_remote'] == 1 ? 'Remote' : 'On-site',
+                            ].join(' • '),
                             style: const TextStyle(
                               fontSize: 12,
                               color: AppColors.textSecondary,
@@ -447,7 +453,9 @@ class _ProviderDashboardPageState extends State<ProviderDashboardPage> {
                       ),
                     ),
                     Text(
-                      '${((int.tryParse(service['base_price_minor']?.toString() ?? '0') ?? 0) / 100).toStringAsFixed(0)} ${service['currency'] ?? 'ETB'}',
+                      service['base_price_minor'] == null
+                          ? 'On request'
+                          : '${((int.tryParse(service['base_price_minor'].toString()) ?? 0) / 100).toStringAsFixed(0)} ${service['currency'] ?? 'ETB'}',
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,

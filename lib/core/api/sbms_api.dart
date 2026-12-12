@@ -35,6 +35,16 @@ class SbmsApi {
     return asList(data);
   }
 
+  /// Curated service types, optionally scoped to a category.
+  static Future<List<Map<String, dynamic>>> serviceTypes({
+    String? categoryId,
+  }) async {
+    final data = await _client.get('/service-types', auth: false, query: {
+      if (categoryId != null) 'category_id': categoryId,
+    });
+    return asList(data);
+  }
+
   /// Public MapTiler configuration (key, style and raster tile URLs).
   static Future<Map<String, dynamic>> mapConfig() async {
     return asMap(await _client.get('/config/maps', auth: false));

@@ -6,6 +6,7 @@ import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/draft_store.dart';
 import '../../core/services/location_service.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
@@ -217,7 +218,7 @@ class _BookServicePageState extends State<BookServicePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  service['title']?.toString() ?? 'Service',
+                  localizedField(context, service, fallback: 'Service'),
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
@@ -232,8 +233,11 @@ class _BookServicePageState extends State<BookServicePage> {
                 Row(
                   children: [
                     Text(
-                      money(price,
-                          currency: service['currency']?.toString() ?? 'ETB'),
+                      price == null
+                          ? 'Price on request'
+                          : money(price,
+                              currency:
+                                  service['currency']?.toString() ?? 'ETB'),
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
@@ -272,6 +273,8 @@ class _ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final price = int.tryParse(service['base_price_minor']?.toString() ?? '');
     final duration = service['duration_min'];
+    final name = localizedField(context, service, fallback: 'Service');
+    final description = localizedField(context, service, field: 'description');
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,17 +287,16 @@ class _ServiceCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      service['title']?.toString() ?? 'Service',
+                      name,
                       style: const TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    if (service['description'] != null &&
-                        service['description'].toString().isNotEmpty) ...[
+                    if (description.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
-                        service['description'].toString(),
+                        description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -308,7 +310,10 @@ class _ServiceCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                money(price, currency: service['currency']?.toString() ?? 'ETB'),
+                price == null
+                    ? 'On request'
+                    : money(price,
+                        currency: service['currency']?.toString() ?? 'ETB'),
                 style: const TextStyle(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,

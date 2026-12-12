@@ -5,6 +5,7 @@ import '../../core/api/sbms_api.dart';
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/services/location_service.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
@@ -216,7 +217,8 @@ class _DiscoverPageState extends State<DiscoverPage> {
                     Padding(
                       padding: const EdgeInsets.only(left: 8),
                       child: _CategoryChip(
-                        label: category['name_en']?.toString() ?? 'Category',
+                        label: localizedField(context, category,
+                            fallback: 'Category'),
                         selected: _categoryId == category['id'],
                         onTap: () {
                           setState(() => _categoryId = category['id']?.toString());
