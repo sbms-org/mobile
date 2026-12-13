@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/api/sbms_api.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/utils/catalog_text.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
@@ -140,7 +141,12 @@ class _NotificationsPageState extends State<NotificationsPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                item['title']?.toString() ?? 'Notification',
+                                localizedField(
+                                  context,
+                                  item,
+                                  field: 'title',
+                                  fallback: 'Notification',
+                                ),
                                 style: TextStyle(
                                   fontWeight: read
                                       ? FontWeight.w500
@@ -149,9 +155,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                               ),
                               const SizedBox(height: 3),
                               Text(
-                                item['body']?.toString() ??
-                                    item['message']?.toString() ??
-                                    '',
+                                localizedField(context, item, field: 'body'),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   height: 1.4,
@@ -200,6 +204,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
         return Icons.support_agent_outlined;
       case 'report':
         return Icons.flag_outlined;
+      case 'message':
+        return Icons.chat_bubble_outline_rounded;
+      case 'offer':
+        return Icons.local_offer_outlined;
+      case 'review':
+        return Icons.star_outline_rounded;
+      case 'consent':
+        return Icons.share_outlined;
+      case 'verification':
+        return Icons.verified_outlined;
       default:
         return Icons.notifications_none_rounded;
     }

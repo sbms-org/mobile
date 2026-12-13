@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/notification_service.dart';
 import '../bookings/bookings_page.dart';
 import '../client/discover_page.dart';
 import '../console/console_page.dart';
@@ -19,6 +20,14 @@ class RoleShell extends StatefulWidget {
 
 class _RoleShellState extends State<RoleShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Register this device for push once the session is available. The
+    // service is idempotent and catches missing Firebase configuration.
+    NotificationService.initialise();
+  }
 
   @override
   Widget build(BuildContext context) {
