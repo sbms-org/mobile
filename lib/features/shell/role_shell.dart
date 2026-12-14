@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/auth/auth_controller.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/services/chat_socket.dart';
 import '../../core/services/notification_service.dart';
 import '../bookings/bookings_page.dart';
 import '../client/discover_page.dart';
@@ -27,6 +28,14 @@ class _RoleShellState extends State<RoleShell> {
     // Register this device for push once the session is available. The
     // service is idempotent and catches missing Firebase configuration.
     NotificationService.initialise();
+    // Keep one authenticated realtime connection for chat and in-app events.
+    ChatSocket.instance.connect();
+  }
+
+  @override
+  void dispose() {
+    ChatSocket.instance.disconnect();
+    super.dispose();
   }
 
   @override

@@ -425,6 +425,86 @@ class SbmsApi {
   // Communication
   // -------------------------------------------------------------------------
 
+  static Future<List<Map<String, dynamic>>> conversations() async {
+    return asList(await _client.get('/conversations'));
+  }
+
+  static Future<Map<String, dynamic>> conversation(String id) async {
+    return asMap(await _client.get('/conversations/$id'));
+  }
+
+  static Future<Map<String, dynamic>> createConversation({
+    required String contextType,
+    required String contextId,
+  }) async {
+    return asMap(await _client.post('/conversations', body: {
+      'context_type': contextType,
+      'context_id': contextId,
+    }));
+  }
+
+  static Future<Map<String, dynamic>> messagePage(
+    String conversationId, {
+    String? beforeId,
+    String? afterId,
+    int limit = 30,
+  }) async {
+    return asMap(await _client.get(
+      '/conversations/$conversationId/messages',
+      query: {
+        if (beforeId != null) 'before_id': beforeId,
+        if (afterId != null) 'after_id': afterId,
+        'limit': limit,
+      },
+    ));
+  }
+
+  static Future<Map<String, dynamic>> sendMessage(
+    String conversationId, {
+    String? content,
+    String? mediaUrl,
+    String? mediaType,
+  }) async {
+    return asMap(await _client.post(
+      '/conversations/$conversationId/messages',
+      body: {
+        if (content != null && content.isNotEmpty) 'body': content,
+        if (mediaUrl != null) 'media_url': mediaUrl,
+        if (mediaType != null) 'media_type': mediaType,
+      },
+    ));
+  }
+
+  static Future<Map<String, dynamic>> editMessage(
+    String conversationId,
+    String messageId,
+    String content,
+  ) async {
+    return asMap(await _client.patch(
+      '/conversations/$conversationId/messages/$messageId',
+      body: {'content': content},
+    ));
+  }
+
+  static Future<void> deleteMessage(
+    String conversationId,
+    String messageId,
+  ) async {
+    await _client.delete(
+      '/conversations/$conversationId/messages/$messageId',
+    );
+  }
+
+  static Future<void> markConversationRead(
+    String conversationId, {
+    String? messageId,
+  }) async {
+    await _client.post(
+      '/conversations/$conversationId/read',
+      body: {if (messageId != null) 'last_read_message_id': messageId},
+    );
+  }
+
   static Future<List<Map<String, dynamic>>> notifications() async {
     final data = await _client.get('/notifications');
     return asList(data);

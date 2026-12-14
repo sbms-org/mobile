@@ -8,6 +8,7 @@ import '../../core/services/location_service.dart';
 import '../../core/utils/formatters.dart';
 import '../../main.dart';
 import '../../widgets/common.dart';
+import '../chat/chat_thread_page.dart';
 import '../provider/work_posts_page.dart';
 import '../support/create_issue_page.dart';
 import 'scan_code_page.dart';
@@ -309,6 +310,31 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
         }));
     if (mounted) {
       showAppSnack(context, 'SOS sent. The safety team has been notified.');
+    }
+  }
+
+  Future<void> _openMessages() async {
+    setState(() => _acting = true);
+    try {
+      final conversation = await SbmsApi.createConversation(
+        contextType: 'booking',
+        contextId: widget.bookingId,
+      );
+      if (!mounted) return;
+      final id = conversation['id']?.toString();
+      if (id == null || id.isEmpty) throw StateError('Missing conversation');
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ChatThreadPage(
+            conversationId: id,
+            conversation: conversation,
+          ),
+        ),
+      );
+    } catch (error) {
+      if (mounted) showActionError(context, error);
+    } finally {
+      if (mounted) setState(() => _acting = false);
     }
   }
 
@@ -620,6 +646,14 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
               ),
       );
     }
+
+    buttons.add(
+      OutlinedButton.icon(
+        onPressed: _acting ? null : _openMessages,
+        icon: const Icon(Icons.chat_bubble_outline, size: 18),
+        label: const Text('Message'),
+      ),
+    );
 
     if (_actions.contains('confirm')) add('confirm', 'Confirm booking');
     if (_actions.contains('on_the_way')) {

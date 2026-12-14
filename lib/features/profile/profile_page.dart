@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/sbms.dart';
 import '../../core/services/app_info.dart';
 import '../../widgets/common.dart';
+import '../chat/conversations_page.dart';
 import 'edit_profile_page.dart';
 import 'notifications_page.dart';
 import 'settings_page.dart';
@@ -177,6 +178,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (_) => const EditProfilePage(),
+                      ),
+                    ),
+                  ),
+                  _MenuTile(
+                    icon: Icons.chat_bubble_outline,
+                    label: 'Messages',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const ConversationsPage(),
                       ),
                     ),
                   ),
