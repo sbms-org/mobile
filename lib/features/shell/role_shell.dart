@@ -93,6 +93,7 @@ class _RoleShellState extends State<RoleShell> {
           _Tab('Home', Icons.dashboard_outlined, _providerDashboard),
           _Tab('Bookings', Icons.calendar_month_outlined, _bookings),
           _Tab('Work posts', Icons.photo_library_outlined, _workPosts),
+          _Tab('Support', Icons.support_agent_outlined, _support),
           _Tab('Profile', Icons.person_outline, _profile),
         ];
       case 'support_agent':

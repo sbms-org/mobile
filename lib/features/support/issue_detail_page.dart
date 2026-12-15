@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/api/sbms_api.dart';
@@ -22,32 +24,41 @@ class _IssueDetailPageState extends State<IssueDetailPage> {
   bool _sending = false;
   bool _internal = false;
   String? _error;
+  Timer? _refreshTimer;
 
   @override
   void initState() {
     super.initState();
     _load();
+    // Support replies are delivered through the issue thread rather than the
+    // booking chat socket, so refresh the open ticket while it is visible.
+    _refreshTimer = Timer.periodic(const Duration(seconds: 12), (_) {
+      if (mounted) _load(silent: true);
+    });
   }
 
   @override
   void dispose() {
+    _refreshTimer?.cancel();
     _message.dispose();
     super.dispose();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _load({bool silent = false}) async {
+    if (!silent) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
     try {
       final issue = await SbmsApi.issue(widget.issueId);
       if (!mounted) return;
       setState(() => _issue = issue);
     } catch (error) {
-      if (mounted) setState(() => _error = describeError(error));
+      if (mounted && !silent) setState(() => _error = describeError(error));
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted && !silent) setState(() => _loading = false);
     }
   }
 
