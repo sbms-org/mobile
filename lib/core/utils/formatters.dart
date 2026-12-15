@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 
 final NumberFormat _whole = NumberFormat.decimalPattern('en');
 final DateFormat _date = DateFormat('EEE, d MMM');
+final DateFormat _longDate = DateFormat('d MMM yyyy');
 final DateFormat _dateTime = DateFormat('EEE, d MMM • HH:mm');
 final DateFormat _time = DateFormat('HH:mm');
 
@@ -13,6 +14,11 @@ String money(int? minor, {String currency = 'ETB'}) {
 String dateLabel(dynamic value) {
   final date = _parse(value);
   return date == null ? '—' : _date.format(date.toLocal());
+}
+
+String longDateLabel(dynamic value) {
+  final date = _parse(value);
+  return date == null ? '—' : _longDate.format(date.toLocal());
 }
 
 String dateTimeLabel(dynamic value) {

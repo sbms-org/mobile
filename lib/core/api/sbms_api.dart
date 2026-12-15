@@ -74,6 +74,41 @@ class SbmsApi {
     return asMap(await _client.get('/providers/$id'));
   }
 
+  /// Published client reviews for a provider profile, newest first.
+  static Future<Map<String, dynamic>> providerReviews(
+    String id, {
+    int limit = 200,
+  }) async {
+    return asMap(await _client.get('/providers/$id/reviews', query: {
+      'limit': limit,
+    }));
+  }
+
+  /// Cached AI summary. Returns null when none has been generated yet.
+  static Future<Map<String, dynamic>?> providerReviewSummary(String id) async {
+    try {
+      return asMap(await _client.get('/reviews/summaries/$id'));
+    } on ApiException catch (error) {
+      if (error.statusCode == 404) return null;
+      rethrow;
+    }
+  }
+
+  static Future<Map<String, dynamic>> createProviderReviewSummary(
+    String id,
+  ) async {
+    return asMap(await _client.post('/reviews/summaries/$id'));
+  }
+
+  static Future<Map<String, dynamic>> refreshProviderReviewSummary(
+    String id, {
+    bool force = true,
+  }) async {
+    return asMap(await _client.put('/reviews/summaries/$id', body: {
+      'force': force,
+    }));
+  }
+
   static Future<Map<String, dynamic>> myProviderProfile() async {
     return asMap(await _client.get('/me/provider-profile'));
   }
